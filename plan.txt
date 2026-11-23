@@ -1,0 +1,20 @@
+accessable coconut(24.04.01) brief:
+0.0 Distribution Base: Ubuntu MATE 
+arch - AMD64
+Bootloader - [GRUB 2]()
+
+1 . checking the GRUB play cmd .
+
+  test result ():
+
+2 . checking out the GRUB morse and spkmodem
+
+  test result ():
+
+3 . GRUB menu navigation // so my question here is : Where  can we intercept a selection change and trigger an announcement of the newly highlighted entry ? 
+
+  i need to look on the logic of the code and check out what are the possibilities are available ()
+
+btw what is grub.cgf() and it is possible to implement but ! solution will be a patch!(bunch of file conf won't steady)
+
+

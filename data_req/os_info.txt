@@ -1,0 +1,2364 @@
+disclaimer: most of the details are based on the output of the cmd and operating System.
+
+0. cat /etc/os-release
+
+src: ~/AC_res/data_req/cat os-release.png
+
+1. lsb_release -a
+
+
+2. uname -a
+
+src: ~/AC_res/data_req/uname.png
+
+3. cat /usr/share/Coconut/customization_details.text
+
+output :(Version Accessible-Coconut-22.04.4
+
+Note : This version of GNU/Linux distribution is not for sale. However
+charges for installation, maintenance and training is deserving.
+
+Website : https://zendalona.com/
+Home Page : https://zendalona.com/accessible-coconut/
+Maintainer email id : nalin.x.linux@gmail.com
+Our mailing list : accessible-coconut@googlegroups.com
+You can join this group via sending an email to accessible-coconut+subscribe@googlegroups.com
+Telegram group link : http://www.telegram.me/accessible_coconut
+
+
+###### Remaster Requirments ########
+1 System with good configuration having minimum 4 core processor,
+2 Free Space 20GB,
+3 ISO Image of official Ubuntu Mate Operating System,
+4 VirtualBox or VMware Workstation for Testing,
+5 Cubic
+
+####  Install cubic from PPA
+
+# sudo apt-add-repository universe
+# sudo apt-add-repository ppa:cubic-wizard/release
+# sudo apt update
+# sudo apt install --no-install-recommends cubic
+
+
+################# Remaster Routines #############################################
+1 Update version and date in cubic interface
+2 Update remaster log and version in /usr/share/Coconut/customization_details.text
+3 apt-get clean from chroot
+4 Remove orphanes using apt-get purge $(deborphan)
+5 Update coco-patcher
+6 Update boot/grub/grub.cfg
+
+#### Warning : Add amd64 with filename
+#### Warning : Do not use hiphen in "Volume Id" field
+#### Warning : Always fill Release Name Completely like "Accessible-Coconut 18.04 LTS "Bionic Beaver" - Release amd64 (20180903)"
+
+
+############### list of packages that requires care while updating ( Package - Reason ) ##############
+firefox* - a11y
+libreoffice* - a11y
+gnome-session-canberra - login sound patch
+chromium - a11y & launcher customization
+ubiquity-ubuntu-artwork - AC logos
+ubiquity-slideshow-ubuntu-mate - customization
+plymouth-theme-ubuntu-mate-text - customization
+plymouth-theme-ubuntu-mate-logo - customization
+plymouth plymouth-label - customization
+plymouth-theme-spinner - customization
+plymouth-theme-ubuntu-text  - customization
+yaru-theme-icon - installer icon and main menu icon
+
+
+
+
+################ Steps done in each customization of Accessible-Coconut ##############################################################
+
+################ Version - 4 ####################################
+
+### System and kernal upgraded ####
+apt-mark hold plymouth plymouth-label plymouth-theme-spinner plymouth-theme-ubuntu-mate-text plymouth-theme-ubuntu-mate-logo plymouth-theme-ubuntu-text
+apt-mark hold firefox* libreoffice* chromium-browser chromium-browser-l10n
+apt-mark hold ubiquity-slideshow-ubuntu-mate ubiquity-frontend-gtk ubiquity ubiquity-frontend-gtk-panel ubiquity-ubuntu-artwork
+apt-mark hold gnome-session-canberra yaru-theme-icon
+
+apt-get upgrade
+
+# installing latest stable kernel 6.8.0-60
+sudo apt install --install-recommends linux-generic-hwe-22.04
+
+# removing previous kernal
+dpkg --list | grep linux-image | awk '{ print $2 }' | sort -V | sed -n '/'`uname -r`'/q;p' | xargs sudo apt-get -y purge
+
+apt-mark unhold plymouth plymouth-label plymouth-theme-spinner plymouth-theme-ubuntu-mate-text plymouth-theme-ubuntu-mate-logo plymouth-theme-ubuntu-text
+apt-mark unhold firefox* libreoffice* chromium-browser chromium-browser-l10n
+apt-mark unhold ubiquity-slideshow-ubuntu-mate ubiquity-frontend-gtk ubiquity ubiquity-frontend-gtk-panel ubiquity-ubuntu-artwork
+apt-mark unhold gnome-session-canberra yaru-theme-icon
+
+### Zendalona branding ###
+1 Walpaper Updated
+2 Zendalona logo updated
+
+### Launchers added and modified ###
+1 Chat with Zendalona Assistant
+2 World-Map-Explorer
+3 Accessible-Bluff
+4 Online-Braille-Translator
+5 Visit home URL changed
+
+### Zendalona Menu added ###
+# Copied Zendalona.directory to /usr/share/desktop-directories/
+
+# Copied zendalona folder to /usr/share/applications/
+
+# Added following lines to /etc/xdg/menus/mate-applications.menu
+
+  <Menu>
+    <Name>Zendalona</Name>
+    <Directory>Zendalona.directory</Directory>
+    <OnlyUnallocated/>
+    <Include>
+      <And>
+        <Not><Category>Core</Category></Not>
+        <Not><Category>Settings</Category></Not>
+        <Not><Category>Screensaver</Category></Not>
+      </And>
+    </Include>
+  </Menu> <!-- End Zendalona -->
+
+# Added following line to /etc/xdg/menus/mate-applications.menu under Other section
+    <Not><Category>Zendalona</Category></Not>
+
+### Snakes-and-Ladders new version installed ###
+sudo add-apt-repository ppa:nalin-x-linux/snakes-and-ladders
+apt-get install snakes-and-ladders
+
+### Tesseract and Lios updated ###
+
+# Tesseract v5
+add-apt-repository ppa:alex-p/tesseract-ocr5
+apt-get install tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd
+
+# Lios 2.8.5 with path fix
+apt-get install lios
+
+# Firefox and Chromium
+apt-get install firefox chromium-browser
+
+# thunderbird installed
+apt-get install thunderbird
+
+################ Version - 3 ####################################
+
+### System upgraded ####
+apt-mark hold plymouth plymouth-label plymouth-theme-spinner plymouth-theme-ubuntu-mate-text plymouth-theme-ubuntu-mate-logo plymouth-theme-ubuntu-text
+apt-mark hold firefox* libreoffice* chromium-browser chromium-browser-l10n
+apt-mark hold ubiquity-slideshow-ubuntu-mate ubiquity-frontend-gtk ubiquity ubiquity-frontend-gtk-panel ubiquity-ubuntu-artwork
+apt-mark hold gnome-session-canberra yaru-theme-icon
+
+apt-get upgrade
+
+apt-mark unhold plymouth plymouth-label plymouth-theme-spinner plymouth-theme-ubuntu-mate-text plymouth-theme-ubuntu-mate-logo plymouth-theme-ubuntu-text
+apt-mark unhold firefox* libreoffice* chromium-browser chromium-browser-l10n
+apt-mark unhold ubiquity-slideshow-ubuntu-mate ubiquity-frontend-gtk ubiquity ubiquity-frontend-gtk-panel ubiquity-ubuntu-artwork
+apt-mark unhold gnome-session-canberra yaru-theme-icon
+
+### Installed libpurple-telegram-tdlib ####
+# Telegram-purple removed
+
+# Installed following packages
+libpurple-telegram-tdlib_0.8.1-1_amd64 installed
+libssl1.1_1.1.1f-1ubuntu2_amd64.deb
+libwebp6_0.6.1-2.1+deb11u2_amd64.deb
+
+https://github.com/ars3niy/tdlib-purple?tab=readme-ov-file
+
+### Snakes and ladders installed ###
+add-apt-repository ppa:nalin-x-linux/snakes-and-ladders
+apt-get install snakes-and-ladders
+
+### Maths-Tutor installed ###
+add-apt-repository ppa:nalin-x-linux/maths-tutor
+apt-get install maths-tutor
+
+### Coco-Patcher Updated ###
+# Following scripts added
+1 fix-bluetooth-microphone.sh
+2 install-or-update-maths-tutor.sh
+3 install-or-update-snakes-and-ladders.sh
+# Script to update Orca fixed.
+
+### eBook-speaker fixed ###
+# script /usr/share/Coconut/ebook-speaker.sh updated
+Updated to add user to 'audio' group
+Changed command espeak-ng -> espeak
+
+### Files in User-Guide folder updated ###
+# SBW Guide launcher fixed
+# Visit Zendalona launcher icon updated
+# Slideshow launcher removed due to accessibility issues
+# Added launcher to Watch Video Tutorials
+# Added launcher to Maths-Tutor user guide
+# 1 Basics.text guide updated
+# 2 Installation.text guide updated
+# 3 Keyboard Shortcuts.text updated
+# 5 Installed Applications.text updated
+
+### Installation slideshow get help links updated ###
+Edited /usr/share/ubiquity-slideshow/slides/16_gethelp.html
+
+################ Version - 2 ####################################
+
+### Security and recommended updates installed
+See the description in section "Customizing Tips and Tricks"
+
+### Fenrir 1.9.5-5 installed
+package downloaded from https://launchpad.net/ubuntu/+source/fenrir
+
+### Mate-User-Manager 1.7 installed
+packages group-service_1.3.0-3_amd64.deb  libgroup-service1_1.3.0-3_amd64.deb  mate-user-admin_1.7.0-1_amd64.deb downloaded from ubuntu repository
+
+### Launchers inside User-Guide marked as trusted
+Following line added to /etc/skel/firstrun.sh
+for i in ~/Desktop/User-Guide/*.desktop; do gio set "$i" "metadata::caja-trusted-launcher" true ;done
+
+### Disabled downloading updates while installing
+following line added to ubuntu-mate.seed
+
+ubiquity ubiquity/download_updates boolean false
+
+### Replaced applications installed via snap with native debian packages
+
+# Removing snap
+apt autoremove --purge snapd
+apt remove zsys
+
+# Firefox installed
+add-apt-repository ppa:mozillateam/ppa
+
+echo '
+Package: *
+Pin: release o=LP-PPA-mozillateam
+Pin-Priority: 1001
+' | tee /etc/apt/preferences.d/mozilla-firefox
+
+apt install firefox
+
+# Firefox launcher fixed (conflict with /usr/share/mate/applications/firefox.desktop)
+cp /usr/share/applications/firefox.desktop /usr/local/share/applications/Firefox.desktop
+
+# Installing snap daemon
+apt-get install snapd
+
+
+### Chromium replaced with Rob Savoury PPA version
+apt-get remove chromium chromium-common
+
+add-apt-repository ppa:savoury1/chromium
+apt-get install chromium-browser
+
+
+### Desktop and login screen wallpaper updated for Accessibility
+
+### Ambiant-MATE theme installed
+add-apt-repository ppa:lah7/ambiant-mate
+apt-get install ambiant-mate-gtk-themes
+
+following lines in glib schema file z-mate.gschema.override updated
+
+# Theme
+[org.mate.interface]
+gtk-theme='Ambiant-MATE-Dark'
+icon-theme='Yaru-viridian-dark'
+
+[org.mate.Marco.general]
+theme='Ambiant-MATE-Dark'
+
+# schemas compiled using following command
+glib-compile-schemas /usr/share/glib-2.0/schemas
+
+### Localization related packages removed from auto-removal list
+Following packages removed from /custom-disk/casper/filesystem.manifest-remove
+
+libreoffice-help-*
+libreoffice-l10n*
+mythes-*
+language-pack*
+hyphen-*
+hunspell-*
+wbrazilian wbritish wfrench witalian wngerman wogerman wportuguese wspanish wswiss
+
+################ Version - 1 ####################################
+
+### Sharada-Braille-Writer auto-new-line disabled
+preferences added to /etc/skel
+echo-by-word enabled in orca preferences
+
+### LibreOffice downgraded to 7.0.6.2 for IBus-Braill compatibility
+package downloaded from https://downloadarchive.documentfoundation.org/libreoffice/old/
+
+### Grub Customizer added
+add-apt-repository ppa:danielrichter2007/grub-customizer
+apt-get install grub-customizer
+
+### xapp module installed
+sudo apt install xapp
+
+
+################ Version - 1 beta ####################################
+
+### System updated ###
+apt-get update
+apt-get upgrade
+
+### Applications installed from repository
+apt-get install synaptic gdebi acpi artha audacious audacity festival gnuchess phalanx gparted lame mpg321 p7zip smplayer vlc pidgin gelemental xbacklight git-core brasero fairymax speech-dispatcher-festival speech-dispatcher-flite rhvoice speech-dispatcher-rhvoice pandoc libttspico-utils vco-plugins tap-plugins swh-plugins rev-plugins omins mcp-plugins links2 handbrake net-tools usb-creator-gtk lmms kdeconnect ssh telegram-purple xserver-xorg-input-synaptics uget preload gimp daisy-player ebook-speaker
+
+
+### Applications installed from PPA
+
+add-apt-repository ppa:nalin-x-linux/lios -n
+add-apt-repository ppa:nalin-x-linux/ibus-braille-and-sbw -n
+add-apt-repository ppa:nalin-x-linux/accessible-tuxtype-and-tuxmath -n
+add-apt-repository ppa:nalin-x-linux/xboard-accessible -n
+add-apt-repository ppa:nalin-x-linux/coco-patcher-jammy -n
+add-apt-repository ppa:nalin-x-linux/orca -n
+
+apt-get update
+
+apt-get install lios sharada-braille-writer ibus-braille tuxtype tuxmath xboard-accessible coco-patcher orca
+
+### Applications installed via deb packages
+
+1 Avidemux Video Editor
+2 Curlew multimedia converter
+3 Chromium web browser
+
+
+### Coconut files
+
+# scripts copied to /usr/share/Coconut
+
+# launchers copied to /usr/local/share/applications
+
+# launcher database updated
+update-desktop-database
+
+
+# Walpaper and Grub background
+Image - No Logo ABST 279 - kdelook.org
+Font - Z003 Medium Italic
+Logo - Copied
+Size - 1920x1080
+GRUB Size - 1024x768
+
+# Login sound
+Computer Startup Music - Freesounds - by Wricken
+
+
+
+### Automatic system update disabled by editing following files
+nano /etc/apt/apt.conf.d/10periodic
+APT::Periodic::Update-Package-Lists "0";
+
+nano /etc/apt/apt.conf.d/20auto-upgrades
+APT::Periodic::Update-Package-Lists "0";
+APT::Periodic::Unattended-Upgrade "0";
+
+#### Removed packages for apport crash report
+apt-get remove apport apport-gtk
+
+### Update-Manager removed
+apt-get remove update-manager-core
+
+### Celluloid and Rhymbox music player removed
+apt-get remove celluloid rhythmbox*
+
+### Webcamoid removed (not accessible)
+apt-get purge webcamoid webcamoid-data webcamoid-plugins
+
+### Alt+Ctrl+Backspace for logout
+dpkg-reconfigure keyboard-configuration
+
+### Disable preload by default
+# Checking preload status
+systemctl is-enabled preload
+systemctl disable preload
+
+
+#### Grub configuration
+nano /etc/default/grub
+
+GRUB_INIT_TUNE="2000 400 4 0 1 500 4 0 1 600 4 0 1 800 6 0 1 800 8"
+GRUB_BACKGROUND="/usr/share/Coconut/grub.png"
+
+### Microphone noise reduction script and launcher added
+script microphone_realtime_background_noise_reduction.sh copied to /home/linux/cubic-new/custom-root/usr/share/Coconut/
+launcher microphone_realtime_background_noise_reduction.desktop copied to /usr/local/share/applications/
+
+#### Coconut-slideshow added to User guide
+added custom-root/etc/skel/Desktop/User Guide/11 slideshow.desktop
+added /custom-root/usr/share/Coconut/slideshow.py
+ubiquity-slideshow-ubuntu-mate unchecked from autoremoval package list
+
+#### Gparted
+gparted unchecked from autoremoval package list
+
+
+#### Schema edited and added to set various settings such as panel, background, etc
+
+# Edited /usr/share/glib-2.0/schemas/org.mate.marco.gschema.xml for adding additional shortcut entrys
+entrys added run-command-13, run-command-14, run-command-15, command-13, command-14, command-15
+
+# copied z-mate.gschema.override to /usr/share/glib-2.0/schemas
+glib-compile-schemas /usr/share/glib-2.0/schemas
+
+#### Default menubar items and their positions defined
+edited remaster/usr/share/mate-panel/layouts/familiar.layout
+
+# replace menu-bar entry with following
+
+[Object menu-bar]
+object-type=menu-bar
+toplevel-id=top
+position=0
+locked=true
+
+[Object briskmenu]
+object-type=applet
+applet-iid=BriskMenuFactory::BriskMenu
+toplevel-id=bottom
+position=0
+locked=true
+
+# added following lines to show-desktop
+position=15
+panel-right-stick=true
+
+#### Set Firefox as default web browser ( default xlinks2)
+sudo update-alternatives --config x-www-browser
+
+
+
+#### XDG Mate customized menu
+gedit /etc/xdg/menus/mate-applications.menu above <!--End Others --> add following
+
+# Logout, Shutdown and Seperator
+  <Include>
+    <Filename>shutdown.desktop</Filename>
+    <Filename>logout.desktop</Filename>
+  </Include>
+
+  <!-- Separator between menus and shutdown -->
+  <Layout>
+    <Merge type="menus"/>
+    <Merge type="files"/>
+    <Separator/>
+    <Filename>logout.desktop</Filename>
+    <Filename>shutdown.desktop</Filename>
+    <Separator/>
+  </Layout>
+
+# Above that add Terminal in accessories like follows
+    </And>
+      <Filename>mate-terminal.desktop</Filename>
+    </Include>
+  </Menu> <!-- End Accessories -->
+
+
+
+# Enabled Preferences and Administration in Mate System tools menu
+Copied system tools section from /etc/xdg/menus/gnome-applications.menu
+
+#### Icons for main menu
+/cubic/custom-root/usr/share/icons/Yaru/scalable/places/start-here-symbolic.svg replaced with tree.svg
+
+#### Speech-Dispatcher configuration file edited
+/etc/speech-dispatcher/speechd.conf
+Removed # from espeak-ng, flite, rhvoice and pico-generic
+
+
+################# Default configurations and firstrun  ####################
+
+#### For every user created we have to give common application configurations so copy /etc/skell
+
+1  .config/autostart
+        1 - Artha
+        2 - login sound - canberra-gtk-play --id="/usr/share/Coconut/startup.ogg"
+        3 - transmission-gtk
+        4 - Firstrun script
+
+
+2 Templets (for caja file manager context menu)
+
+3 User Guide
+        1 Mark as trusted to view icons (Launch and make it trusted)
+        2 execution permission removed from all documents to avoid run dialog
+        3 Give read/write access to groups of each launcher
+
+
+4 .config/artha.conf
+        1 - Artha notify switched off
+
+5 lios
+        1 run_text_cleaner = 1
+        2 language = 3
+        3 speech_language = 12
+
+
+6 .config/ubuntu-mate/welcome/preferences.json
+    1 Welcome message disabled
+
+7 .curlew
+        1 Curlew configuration file for setting current folder as destination directory
+        2 Play sound after finish
+        3 replace with UUSSEERR
+
+
+8 LMMS
+        1 ~/Documents/lmms
+        2 .lmmsrc.xml  Basic LMMS configuration
+        3 replace with UUSSEERR
+
+
+9 .config/vlc/vlcrc
+        1 Starting dialog
+        2 Volume
+
+10 .config/smplayer/smplayer.ini
+        1 Sound 100%
+
+11 .config/uGet/category/0000.json
+    1 Download directory
+
+12 .local/share/orca not copied
+        1 - Rate -> 65
+        2 - shortcuts for increasing and decreasing orca speed(UP/Down), pitch(Right/Left), Volume(Home/End)
+        3 - Orca preferences default voice to English (Great Britain) (Denis)
+        4 - Orca speak mnemonics, child position enablded, Beep updates enablded
+        5 - SBW orca preferences ( Disable key echo and Enable echo by character )
+        6 - sayAllStyle changed to sentence using full stop
+
+
+13 Default Applications setted using prefered applications
+    1 Installed applications needed
+    2 Copy /skel/.config/mimeapps.list
+
+14 Do not include -
+    1 .bash_logout
+    2 .bashrc
+    3 .profile
+
+
+
+### Script to run after user creation added
+created /squashfs-root/usr/local/sbin/adduser.local
+chmod +x /squashfs-root/usr/local/sbin/adduser.local
+Then add following lines to it
+
+# $1-username $2-uid $3-gid $4-home-directory-without-trailing-slash
+
+# Setting lmms rc file
+sed -i 's/UUSSEERR/'"$1"'/g' $4/.lmmsrc.xml
+
+# Setting curlew configurations file
+sed -i 's/UUSSEERR/'"$1"'/g' $4/.curlew/curlew.cfg
+
+# Setting smplayer configurations file
+sed -i 's/UUSSEERR/'"$1"'/g' $4/.config/smplayer/smplayer.ini
+
+
+#################  Boot Logo, Grub and Slidshow #######################################
+
+
+##### Plymouth boot title and logo
+
+custom-root/usr/share/plymouth/themes/ubuntu-mate-text/ubuntu-mate-text.plymouth edited
+title changed to Accessible-Coconut
+
+Replaced /usr/share/plymouth/themes/ubuntu-mate-logo/ubuntu-mate-logo.png
+Replaced /usr/share/plymouth/themes/ubuntu-mate-logo/ubuntu-mate-logo16.png
+
+
+#### Change logo
+/usr/share/ubiquity/pixmaps/ubuntu_installed.png
+/usr/share/ubiquity/pixmaps/ubuntu/logo.png
+
+#### Booting issue fixed
+#### direct installer disabled since live desktop is more accessible
+#### EFI boot menu edited and made textonly instead of quiet splash
+
+edited /remaster/custom-live-iso/boot/grub/grub.cfg
+edited /remaster/custom-live-iso/boot/grub/loopback.cfg
+
+maybe-ubiquity argument removed for direct booting
+boot=casper argument removed for fixing booting issue
+Replaced 'quiet splash' with 'textonly'
+
+
+#### Change - Ubiquity installer icon
+# Replaced ubiquity.png in all folders in cubic/custom-root/usr/share/icons/Yaru/apps
+
+#### Ubiquity slideshow disabling transilation
+sudo geany /squashfs-root/usr/lib/ubiquity/ubiquity/frontend/base.py
+in function slideshow_get_available_locale add return 'C' at top
+
+#### Ubiquity slideshow updated
+edited /usr/share/ubiquity-slideshow/slides/index.html
+edited existing slides and added new slides
+
+######################### End of Customiziation log #############################
+
+
+
+
+
+
+
+################# Customizing Tips and Tricks ###################################
+
+1 To watch changes in dconf use : dconf watch /
+
+2 Dumb dconf gsettings : dconf dump /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/ > bkp
+
+2 To watch a directory use : inotifywatch -e modify,create,delete -r ~/.config
+
+3 Never use '-' inside Volume ID
+
+4 Always fill Release Name Completely like "Accessible-Coconut 16.04 LTS "Xenial Xerus" - Release amd64 (20180201)"
+
+5 Copy files to filesystem directly without using cubic version which is slower
+
+6 MathJax_Math is our default font
+
+7 Use onboard to test Alt+Ctrl+Backspace to logout in virtual box enviroment
+
+8 Updating the system
+
+apt-get update
+
+apt-mark hold plymouth-theme-ubuntu-mate-text plymouth-theme-ubuntu-mate-logo gnome-session-canberra
+firefox* libreoffice* plymouth plymouth-label plymouth-theme-spinner plymouth-theme-ubuntu-text
+ubiquity-slideshow-ubuntu-mate ubiquity-frontend-gtk ubiquity ubiquity-frontend-gtk-panel ubiquity-ubuntu-artwork
+
+apt-get upgrade
+
+apt-mark unhold plymouth-theme-ubuntu-mate-text plymouth-theme-ubuntu-mate-logo gnome-session-canberra
+firefox* libreoffice* plymouth plymouth-label plymouth-theme-spinner plymouth-theme-ubuntu-text
+ubiquity-slideshow-ubuntu-mate ubiquity-frontend-gtk ubiquity ubiquity-frontend-gtk-panel ubiquity-ubuntu-artwork
+
+apt-get clean
+
+############################################
+
+Disclaimer
+
+    Copyright (c) 2022-2025 - Zendalona
+
+    All rights reserved . Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+    Redistributions of source code must retain the below copyright notice,
+
+    this list of conditions and the following disclaimer.
+
+    Redistributions in binary form must reproduce the below copyright notice,
+
+    this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+    Neither the name of the nor the Lios team names of its
+
+    contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE."
+
+FREE SOFTWARE FREE SOCIETY
+
+
+We firmly believe that accessibility is not alone a matter of speech and tactile support, but it can be a thing of intuition as well.
+for your feed back and suggestion contact nalin.x.linux@gmail.com.)
+
+4. GRUB version and installed packages
+
+grub-install --version
+
+dpkg-query -W \
+  -f='${binary:Package}\t${Version}\t${db:Status-Abbrev}\n' \
+  'grub*' 'shim*' 2>/dev/null
+
+output :(coconut@coconut:~$ grub-install --version
+
+dpkg-query -W \
+  -f='${binary:Package}\t${Version}\t${db:Status-Abbrev}\n' \
+  'grub*' 'shim*' 2>/dev/null
+grub-install (GRUB) 2.06-2ubuntu7.2
+grub            un
+grub-cloud-amd64                un
+grub-common     2.06-2ubuntu7.2 ii
+grub-coreboot           un
+grub-customizer 5.2.5-0ubuntu1~ppa1j    ii
+grub-doc                un
+grub-efi                un
+grub-efi-amd64          un
+grub-efi-amd64-bin      2.06-2ubuntu14.8        ii
+grub-efi-amd64-signed   1.187.12+2.06-2ubuntu14.8       ii
+grub-efi-arm            un
+grub-efi-arm64          un
+grub-efi-arm64-signed           un
+grub-efi-ia32           un
+grub-efi-ia64           un
+grub-emu                un
+grub-gfxpayload-lists   0.7     ii
+grub-ieee1275           un
+grub-legacy             un
+grub-legacy-doc         un
+grub-linuxbios          un
+grub-pc 2.06-2ubuntu7.2 ii
+grub-pc-bin     2.06-2ubuntu7.2 ii
+grub-uboot              un
+grub-xen                un
+grub-yeeloong           un
+grub2           un
+grub2-common    2.06-2ubuntu7.2 ii
+shim            un
+shim-signed     1.51.4+15.8-0ubuntu1    ii
+coconut@coconut:~$
+)
+
+GRUB Configure inspection
+
+cmd : cat /etc/default/grub
+
+# If you change this file, run 'update-grub' afterwards to update
+# /boot/grub/grub.cfg.
+# For full documentation of the options in this file, see:
+#   info -f grub -n 'Simple configuration'
+
+GRUB_DEFAULT=0
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_TIMEOUT=0
+GRUB_DISTRIBUTOR=`lsb_release -i -s 2> /dev/null || echo Debian`
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_CMDLINE_LINUX=""
+
+# Uncomment to enable BadRAM filtering, modify to suit your needs
+# This works with Linux (no patch required) and with any kernel that obtains
+# the memory map information from GRUB (GNU Mach, kernel of FreeBSD ...)
+#GRUB_BADRAM="0x01234567,0xfefefefe,0x89abcdef,0xefefefef"
+
+# Uncomment to disable graphical terminal (grub-pc only)
+#GRUB_TERMINAL=console
+
+# The resolution used on graphical terminal
+# note that you can use only modes which your graphic card supports via VBE
+# you can see them in real GRUB with the command `vbeinfo'
+#GRUB_GFXMODE=640x480
+
+# Uncomment if you don't want GRUB to pass "root=UUID=xxx" parameter to Linux
+#GRUB_DISABLE_LINUX_UUID=true
+
+# Uncomment to disable generation of recovery mode menu entries
+#GRUB_DISABLE_RECOVERY="true"
+
+# Uncomment to get a beep at grub start
+#GRUB_INIT_TUNE="480 440 1"
+
+# Accessible-Coconut additions
+GRUB_INIT_TUNE="2000 400 4 0 1 500 4 0 1 600 4 0 1 800 6 0 1 800 8"
+GRUB_BACKGROUND="/usr/share/Coconut/grub.png"
+
+
+cmd:  grep -nE \
+'GRUB_INIT_TUNE|GRUB_TIMEOUT|GRUB_DEFAULT|GRUB_TERMINAL' \
+/etc/default/grub
+
+output:
+
+6:GRUB_DEFAULT=0
+7:GRUB_TIMEOUT_STYLE=hidden
+8:GRUB_TIMEOUT=0
+19:#GRUB_TERMINAL=console
+33:#GRUB_INIT_TUNE="480 440 1"
+36:GRUB_INIT_TUNE="2000 400 4 0 1 500 4 0 1 600 4 0 1 800 6 0 1 800 8"
+
+cmd : find /boot/grub /usr/lib/grub -type f \
+  \( -name 'play.mod' \
+  -o -name 'morse.mod' \
+  -o -name 'spkmodem.mod' \) 2>/dev/null
+
+
+/usr/lib/grub/i386-pc/morse.mod
+/usr/lib/grub/i386-pc/play.mod
+/usr/lib/grub/i386-pc/spkmodem.mod
+/usr/lib/grub/x86_64-efi/morse.mod
+/usr/lib/grub/x86_64-efi/play.mod
+/usr/lib/grub/x86_64-efi/spkmodem.mod
+
+cmd: find /boot/efi/EFI -type f -iname '*.efi' 2>/dev/null
+
+no ouput 
+
+had some error in efi boot need to check in baremetal
+
+mokutil --sb-state
+efibootmgr -v
+
+Broken and Outdate packages
+
+cmd [dpkg-query -W \
+  -f='${binary:Package}\t${Version}\n' \
+  > package-inventory.txt
+
+apt-mark showmanual > manually-installed.txt
+
+apt-mark showhold > held-packages.txt
+
+apt list --upgradable
+
+sudo apt-get check
+
+sudo dpkg --audit]
+
+output : Listing... Done
+accountsservice/jammy-security,jammy-updates 22.07.5-2ubuntu1.6 amd64 [upgradable from: 22.07.5-2ubuntu1.5]
+ambiant-mate-gtk-themes/jammy 22.04.2-3 all [upgradable from: 22.04.1]
+apparmor/jammy-updates 3.0.4-2ubuntu2.5 amd64 [upgradable from: 3.0.4-2ubuntu2.4]
+apt-utils/jammy-security,jammy-updates 2.4.15ubuntu0.1 amd64 [upgradable from: 2.4.14]
+apt/jammy-security,jammy-updates 2.4.15ubuntu0.1 amd64 [upgradable from: 2.4.14]
+avahi-autoipd/jammy-security,jammy-updates 0.8-5ubuntu5.5 amd64 [upgradable from: 0.8-5ubuntu5.2]
+avahi-daemon/jammy-security,jammy-updates 0.8-5ubuntu5.5 amd64 [upgradable from: 0.8-5ubuntu5.2]
+avahi-utils/jammy-security,jammy-updates 0.8-5ubuntu5.5 amd64 [upgradable from: 0.8-5ubuntu5.2]
+bind9-dnsutils/jammy-security,jammy-updates 1:9.18.39-0ubuntu0.22.04.8 amd64 [upgradable from: 1:9.18.30-0ubuntu0.22.04.2]
+bind9-host/jammy-security,jammy-updates 1:9.18.39-0ubuntu0.22.04.8 amd64 [upgradable from: 1:9.18.30-0ubuntu0.22.04.2]
+bind9-libs/jammy-security,jammy-updates 1:9.18.39-0ubuntu0.22.04.8 amd64 [upgradable from: 1:9.18.30-0ubuntu0.22.04.2]
+binutils-common/jammy-security,jammy-updates 2.38-4ubuntu2.12 amd64 [upgradable from: 2.38-4ubuntu2.8]
+binutils-x86-64-linux-gnu/jammy-security,jammy-updates 2.38-4ubuntu2.12 amd64 [upgradable from: 2.38-4ubuntu2.8]
+binutils/jammy-security,jammy-updates 2.38-4ubuntu2.12 amd64 [upgradable from: 2.38-4ubuntu2.8]
+bluez-cups/jammy-security,jammy-updates 5.64-0ubuntu1.6 amd64 [upgradable from: 5.64-0ubuntu1.4]
+bluez-obexd/jammy-security,jammy-updates 5.64-0ubuntu1.6 amd64 [upgradable from: 5.64-0ubuntu1.4]
+bluez/jammy-security,jammy-updates 5.64-0ubuntu1.6 amd64 [upgradable from: 5.64-0ubuntu1.4]
+bsdextrautils/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+bsdutils/jammy-security,jammy-updates 1:2.37.2-4ubuntu3.6 amd64 [upgradable from: 1:2.37.2-4ubuntu3.4]
+bubblewrap/jammy-security,jammy-updates 0.6.1-1ubuntu0.3 amd64 [upgradable from: 0.6.1-1ubuntu0.1]
+bzip2/jammy-security,jammy-updates 1.0.8-5ubuntu0.1 amd64 [upgradable from: 1.0.8-5build1]
+ca-certificates/jammy-security,jammy-updates 20260816ubuntu0.22.04.2 all [upgradable from: 20240203~22.04.1]
+caca-utils/jammy-security,jammy-updates 0.99.beta19-2.2ubuntu4.2 amd64 [upgradable from: 0.99.beta19-2.2ubuntu4]
+cifs-utils/jammy-security,jammy-updates 2:6.14-1ubuntu0.7 amd64 [upgradable from: 2:6.14-1ubuntu0.3]
+coco-patcher/jammy 0.2.5.1 all [upgradable from: 0.1.9.1]
+coreutils/jammy-security,jammy-updates 8.32-4.1ubuntu1.4 amd64 [upgradable from: 8.32-4.1ubuntu1.2]
+cpio/jammy-security,jammy-updates 2.13+dfsg-7ubuntu0.2 amd64 [upgradable from: 2.13+dfsg-7ubuntu0.1]
+cpp-11/jammy-security,jammy-updates 11.4.0-1ubuntu1~22.04.3 amd64 [upgradable from: 11.4.0-1ubuntu1~22.04]
+cups-browsed/jammy-security,jammy-updates 1.28.15-0ubuntu1.5 amd64 [upgradable from: 1.28.15-0ubuntu1.4]
+cups-bsd/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 amd64 [upgradable from: 2.4.1op1-1ubuntu4.11]
+cups-client/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 amd64 [upgradable from: 2.4.1op1-1ubuntu4.11]
+cups-common/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 all [upgradable from: 2.4.1op1-1ubuntu4.11]
+cups-core-drivers/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 amd64 [upgradable from: 2.4.1op1-1ubuntu4.11]
+cups-daemon/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 amd64 [upgradable from: 2.4.1op1-1ubuntu4.11]
+cups-filters-core-drivers/jammy-security,jammy-updates 1.28.15-0ubuntu1.5 amd64 [upgradable from: 1.28.15-0ubuntu1.4]
+cups-filters/jammy-security,jammy-updates 1.28.15-0ubuntu1.5 amd64 [upgradable from: 1.28.15-0ubuntu1.4]
+cups-ipp-utils/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 amd64 [upgradable from: 2.4.1op1-1ubuntu4.11]
+cups-ppdc/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 amd64 [upgradable from: 2.4.1op1-1ubuntu4.11]
+cups-server-common/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 all [upgradable from: 2.4.1op1-1ubuntu4.11]
+cups/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 amd64 [upgradable from: 2.4.1op1-1ubuntu4.11]
+dconf-cli/jammy-updates 0.40.0-3ubuntu0.1 amd64 [upgradable from: 0.40.0-3]
+dconf-gsettings-backend/jammy-updates 0.40.0-3ubuntu0.1 amd64 [upgradable from: 0.40.0-3]
+dconf-service/jammy-updates 0.40.0-3ubuntu0.1 amd64 [upgradable from: 0.40.0-3]
+diffutils/jammy-security,jammy-updates 1:3.8-0ubuntu2.1 amd64 [upgradable from: 1:3.8-0ubuntu2]
+dirmngr/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 amd64 [upgradable from: 2.2.27-3ubuntu2.3]
+distro-info-data/jammy-security,jammy-updates 2026.10.12-0ubuntu0.22.04.1 all [upgradable from: 0.52ubuntu0.9]
+distro-info/jammy-updates 1.1ubuntu0.3 amd64 [upgradable from: 1.1ubuntu0.2]
+dnsmasq-base/jammy-updates 2.91-0ubuntu0.22.04.2 amd64 [upgradable from: 2.90-0ubuntu0.22.04.1]
+dpkg-dev/jammy-security,jammy-updates 1.21.1ubuntu2.6 all [upgradable from: 1.21.1ubuntu2.3]
+dpkg/jammy-security,jammy-updates 1.21.1ubuntu2.6 amd64 [upgradable from: 1.21.1ubuntu2.3]
+eject/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+evolution-common/jammy-security,jammy-updates 3.44.4-0ubuntu2.1 all [upgradable from: 3.44.4-0ubuntu2]
+evolution-data-server-common/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 all [upgradable from: 3.44.4-0ubuntu1.1]
+evolution-data-server/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 amd64 [upgradable from: 3.44.4-0ubuntu1.1]
+evolution-plugin-bogofilter/jammy-security,jammy-updates 3.44.4-0ubuntu2.1 amd64 [upgradable from: 3.44.4-0ubuntu2]
+evolution-plugin-pstimport/jammy-security,jammy-updates 3.44.4-0ubuntu2.1 amd64 [upgradable from: 3.44.4-0ubuntu2]
+evolution-plugins/jammy-security,jammy-updates 3.44.4-0ubuntu2.1 amd64 [upgradable from: 3.44.4-0ubuntu2]
+evolution/jammy-security,jammy-updates 3.44.4-0ubuntu2.1 amd64 [upgradable from: 3.44.4-0ubuntu2]
+fdisk/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+firefox/jammy 160.0.1+build1-0ubuntu0.22.04.1~mt1 amd64 [upgradable from: 140.0.4+build1-0ubuntu0.22.04.1~mt1]
+fonts-opensymbol/jammy-security,jammy-updates 2:102.12+LibO7.3.7-0ubuntu0.22.04.13 all [upgradable from: 2:102.12+LibO7.3.7-0ubuntu0.22.04.10]
+fwupd/jammy-updates 2.0.20-1ubuntu2~22.04.2 amd64 [upgradable from: 1.7.9-1~22.04.3]
+g++-11/jammy-security,jammy-updates 11.4.0-1ubuntu1~22.04.3 amd64 [upgradable from: 11.4.0-1ubuntu1~22.04]
+gcc-11-base/jammy-security,jammy-updates 11.4.0-1ubuntu1~22.04.3 amd64 [upgradable from: 11.4.0-1ubuntu1~22.04]
+gcc-11/jammy-security,jammy-updates 11.4.0-1ubuntu1~22.04.3 amd64 [upgradable from: 11.4.0-1ubuntu1~22.04]
+gcc-12-base/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+ghostscript-x/jammy-security,jammy-updates 9.55.0~dfsg1-0ubuntu5.15 amd64 [upgradable from: 9.55.0~dfsg1-0ubuntu5.11]
+ghostscript/jammy-security,jammy-updates 9.55.0~dfsg1-0ubuntu5.15 amd64 [upgradable from: 9.55.0~dfsg1-0ubuntu5.11]
+gir1.2-gdkpixbuf-2.0/jammy-security,jammy-updates 2.42.8+dfsg-1ubuntu0.5 amd64 [upgradable from: 2.42.8+dfsg-1ubuntu0.3]
+gir1.2-gst-plugins-base-1.0/jammy-security,jammy-updates 1.20.1-1ubuntu0.9 amd64 [upgradable from: 1.20.1-1ubuntu0.4]
+gir1.2-gstreamer-1.0/jammy-security,jammy-updates 1.20.3-0ubuntu1.2 amd64 [upgradable from: 1.20.3-0ubuntu1.1]
+gir1.2-javascriptcoregtk-4.0/jammy-security,jammy-updates 2.50.4-0ubuntu0.22.04.1 amd64 [upgradable from: 2.48.3-0ubuntu0.22.04.1]
+gir1.2-nm-1.0/jammy-updates 1.36.6-0ubuntu2.5 amd64 [upgradable from: 1.36.6-0ubuntu2.1]
+gir1.2-packagekitglib-1.0/jammy-security,jammy-updates 1.2.5-2ubuntu3.1 amd64 [upgradable from: 1.2.5-2ubuntu3]
+gir1.2-polkit-1.0/jammy-security,jammy-updates 0.105-33ubuntu0.2 amd64 [upgradable from: 0.105-33]
+gir1.2-soup-2.4/jammy-security,jammy-updates 2.74.2-3ubuntu0.10 amd64 [upgradable from: 2.74.2-3ubuntu0.5]
+gir1.2-udisks-2.0/jammy-security,jammy-updates 2.9.4-1ubuntu2.3 amd64 [upgradable from: 2.9.4-1ubuntu2.2]
+gir1.2-webkit2-4.0/jammy-security,jammy-updates 2.50.4-0ubuntu0.22.04.1 amd64 [upgradable from: 2.48.3-0ubuntu0.22.04.1]
+git-man/jammy-security,jammy-updates 1:2.34.1-1ubuntu1.18 all [upgradable from: 1:2.34.1-1ubuntu1.12]
+git/jammy-security,jammy-updates 1:2.34.1-1ubuntu1.18 amd64 [upgradable from: 1:2.34.1-1ubuntu1.12]
+gnome-session-canberra/jammy-updates 0.30-10ubuntu1.22.04.1 amd64 [upgradable from: 0.30-10ubuntu1]
+gnupg-l10n/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 all [upgradable from: 2.2.27-3ubuntu2.3]
+gnupg-utils/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 amd64 [upgradable from: 2.2.27-3ubuntu2.3]
+gnupg/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 all [upgradable from: 2.2.27-3ubuntu2.3]
+gpg-agent/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 amd64 [upgradable from: 2.2.27-3ubuntu2.3]
+gpg-wks-client/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 amd64 [upgradable from: 2.2.27-3ubuntu2.3]
+gpg-wks-server/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 amd64 [upgradable from: 2.2.27-3ubuntu2.3]
+gpg/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 amd64 [upgradable from: 2.2.27-3ubuntu2.3]
+gpgconf/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 amd64 [upgradable from: 2.2.27-3ubuntu2.3]
+gpgsm/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 amd64 [upgradable from: 2.2.27-3ubuntu2.3]
+gpgv/jammy-security,jammy-updates 2.2.27-3ubuntu2.5 amd64 [upgradable from: 2.2.27-3ubuntu2.3]
+grub-customizer/jammy 5.2.8-0ubuntu1~ppa1j amd64 [upgradable from: 5.2.5-0ubuntu1~ppa1j]
+gstreamer1.0-alsa/jammy-security,jammy-updates 1.20.1-1ubuntu0.9 amd64 [upgradable from: 1.20.1-1ubuntu0.4]
+gstreamer1.0-gl/jammy-security,jammy-updates 1.20.1-1ubuntu0.9 amd64 [upgradable from: 1.20.1-1ubuntu0.4]
+gstreamer1.0-plugins-base/jammy-security,jammy-updates 1.20.1-1ubuntu0.9 amd64 [upgradable from: 1.20.1-1ubuntu0.4]
+gstreamer1.0-plugins-good/jammy-security,jammy-updates 1.20.3-0ubuntu1.11 amd64 [upgradable from: 1.20.3-0ubuntu1.3]
+gstreamer1.0-pulseaudio/jammy-security,jammy-updates 1.20.3-0ubuntu1.11 amd64 [upgradable from: 1.20.3-0ubuntu1.3]
+gstreamer1.0-x/jammy-security,jammy-updates 1.20.1-1ubuntu0.9 amd64 [upgradable from: 1.20.1-1ubuntu0.4]
+gvfs-backends/jammy-security,jammy-updates 1.48.2-0ubuntu1.3 amd64 [upgradable from: 1.48.2-0ubuntu1]
+gvfs-common/jammy-security,jammy-updates 1.48.2-0ubuntu1.3 all [upgradable from: 1.48.2-0ubuntu1]
+gvfs-daemons/jammy-security,jammy-updates 1.48.2-0ubuntu1.3 amd64 [upgradable from: 1.48.2-0ubuntu1]
+gvfs-fuse/jammy-security,jammy-updates 1.48.2-0ubuntu1.3 amd64 [upgradable from: 1.48.2-0ubuntu1]
+gvfs-libs/jammy-security,jammy-updates 1.48.2-0ubuntu1.3 amd64 [upgradable from: 1.48.2-0ubuntu1]
+gvfs/jammy-security,jammy-updates 1.48.2-0ubuntu1.3 amd64 [upgradable from: 1.48.2-0ubuntu1]
+gzip/jammy-security,jammy-updates 1.10-4ubuntu4.2 amd64 [upgradable from: 1.10-4ubuntu4.1]
+hplip-data/jammy-security,jammy-updates 3.21.12+dfsg0-1ubuntu0.4 all [upgradable from: 3.21.12+dfsg0-1]
+hplip/jammy-security,jammy-updates 3.21.12+dfsg0-1ubuntu0.4 amd64 [upgradable from: 3.21.12+dfsg0-1]
+intel-microcode/jammy-security,jammy-updates 3.20260210.0ubuntu0.22.04.1 amd64 [upgradable from: 3.20250512.0ubuntu0.22.04.1]
+iproute2/jammy-updates 5.15.0-1ubuntu2.2 amd64 [upgradable from: 5.15.0-1ubuntu2]
+iputils-ping/jammy-security,jammy-updates 3:20211215-1ubuntu0.1 amd64 [upgradable from: 3:20211215-1]
+iputils-tracepath/jammy-security,jammy-updates 3:20211215-1ubuntu0.1 amd64 [upgradable from: 3:20211215-1]
+klibc-utils/jammy-security,jammy-updates 2.0.10-4ubuntu0.2 amd64 [upgradable from: 2.0.10-4ubuntu0.1]
+kmod/jammy-security,jammy-updates 29-1ubuntu1.1 amd64 [upgradable from: 29-1ubuntu1]
+ldap-utils/jammy-updates 2.5.20+dfsg-0ubuntu0.22.04.1 amd64 [upgradable from: 2.5.19+dfsg-0ubuntu0.22.04.1]
+libabsl20210324/jammy-updates 0~20210324.2-2ubuntu0.3 amd64 [upgradable from: 0~20210324.2-2ubuntu0.2]
+libaccountsservice0/jammy-security,jammy-updates 22.07.5-2ubuntu1.6 amd64 [upgradable from: 22.07.5-2ubuntu1.5]
+libapparmor1/jammy-updates 3.0.4-2ubuntu2.5 amd64 [upgradable from: 3.0.4-2ubuntu2.4]
+libapt-pkg6.0/jammy-security,jammy-updates 2.4.15ubuntu0.1 amd64 [upgradable from: 2.4.14]
+libarchive13/jammy-security,jammy-updates 3.6.0-1ubuntu1.9 amd64 [upgradable from: 3.6.0-1ubuntu1.5]
+libasan6/jammy-security,jammy-updates 11.4.0-1ubuntu1~22.04.3 amd64 [upgradable from: 11.4.0-1ubuntu1~22.04]
+libasound2-data/jammy-security,jammy-updates 1.2.6.1-1ubuntu1.2 all [upgradable from: 1.2.6.1-1ubuntu1]
+libasound2/jammy-security,jammy-updates 1.2.6.1-1ubuntu1.2 amd64 [upgradable from: 1.2.6.1-1ubuntu1]
+libatomic1/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+libatopology2/jammy-security,jammy-updates 1.2.6.1-1ubuntu1.2 amd64 [upgradable from: 1.2.6.1-1ubuntu1]
+libattr1/jammy-security,jammy-updates 1:2.5.1-1ubuntu0.1 amd64 [upgradable from: 1:2.5.1-1build1]
+libaudit-common/jammy-updates 1:3.0.7-1ubuntu0.1 all [upgradable from: 1:3.0.7-1build1]
+libaudit1/jammy-updates 1:3.0.7-1ubuntu0.1 amd64 [upgradable from: 1:3.0.7-1build1]
+libauthen-sasl-perl/jammy-security,jammy-updates 2.1600-1.1ubuntu0.1 all [upgradable from: 2.1600-1.1]
+libavahi-client3/jammy-security,jammy-updates 0.8-5ubuntu5.5 amd64 [upgradable from: 0.8-5ubuntu5.2]
+libavahi-common-data/jammy-security,jammy-updates 0.8-5ubuntu5.5 amd64 [upgradable from: 0.8-5ubuntu5.2]
+libavahi-common3/jammy-security,jammy-updates 0.8-5ubuntu5.5 amd64 [upgradable from: 0.8-5ubuntu5.2]
+libavahi-core7/jammy-security,jammy-updates 0.8-5ubuntu5.5 amd64 [upgradable from: 0.8-5ubuntu5.2]
+libavahi-glib1/jammy-security,jammy-updates 0.8-5ubuntu5.5 amd64 [upgradable from: 0.8-5ubuntu5.2]
+libbinutils/jammy-security,jammy-updates 2.38-4ubuntu2.12 amd64 [upgradable from: 2.38-4ubuntu2.8]
+libblkid1/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+libbluetooth3/jammy-security,jammy-updates 5.64-0ubuntu1.6 amd64 [upgradable from: 5.64-0ubuntu1.4]
+libbrotli1/jammy-security,jammy-updates 1.0.9-2ubuntu0.1 amd64 [upgradable from: 1.0.9-2build6]
+libbz2-1.0/jammy-security,jammy-updates 1.0.8-5ubuntu0.1 amd64 [upgradable from: 1.0.8-5build1]
+libc-ares2/jammy-security,jammy-updates 1.18.1-1ubuntu0.22.04.4 amd64 [upgradable from: 1.18.1-1ubuntu0.22.04.3]
+libc-bin/jammy-security,jammy-updates 2.35-0ubuntu3.18 amd64 [upgradable from: 2.35-0ubuntu3.10]
+libc-dev-bin/jammy-security,jammy-updates 2.35-0ubuntu3.18 amd64 [upgradable from: 2.35-0ubuntu3.10]
+libc-devtools/jammy-security,jammy-updates 2.35-0ubuntu3.18 amd64 [upgradable from: 2.35-0ubuntu3.10]
+libc6-dbg/jammy-security,jammy-updates 2.35-0ubuntu3.18 amd64 [upgradable from: 2.35-0ubuntu3.10]
+libc6-dev/jammy-security,jammy-updates 2.35-0ubuntu3.18 amd64 [upgradable from: 2.35-0ubuntu3.10]
+libc6/jammy-security,jammy-updates 2.35-0ubuntu3.18 amd64 [upgradable from: 2.35-0ubuntu3.10]
+libcaca0/jammy-security,jammy-updates 0.99.beta19-2.2ubuntu4.2 amd64 [upgradable from: 0.99.beta19-2.2ubuntu4]
+libcairo-gobject2/jammy-security,jammy-updates 1.16.0-5ubuntu2.1 amd64 [upgradable from: 1.16.0-5ubuntu2]
+libcairo-script-interpreter2/jammy-security,jammy-updates 1.16.0-5ubuntu2.1 amd64 [upgradable from: 1.16.0-5ubuntu2]
+libcairo2/jammy-security,jammy-updates 1.16.0-5ubuntu2.1 amd64 [upgradable from: 1.16.0-5ubuntu2]
+libcamel-1.2-63/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 amd64 [upgradable from: 3.44.4-0ubuntu1.1]
+libcap2-bin/jammy-security,jammy-updates 1:2.44-1ubuntu0.22.04.3 amd64 [upgradable from: 1:2.44-1ubuntu0.22.04.2]
+libcap2/jammy-security,jammy-updates 1:2.44-1ubuntu0.22.04.3 amd64 [upgradable from: 1:2.44-1ubuntu0.22.04.2]
+libcc1-0/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+libconfig-inifiles-perl/jammy-security,jammy-updates 3.000003-1ubuntu0.1 all [upgradable from: 3.000003-1]
+libcpanel-json-xs-perl/jammy-security,jammy-updates 4.27-1ubuntu0.3 amd64 [upgradable from: 4.27-1ubuntu0.1]
+libctf-nobfd0/jammy-security,jammy-updates 2.38-4ubuntu2.12 amd64 [upgradable from: 2.38-4ubuntu2.8]
+libctf0/jammy-security,jammy-updates 2.38-4ubuntu2.12 amd64 [upgradable from: 2.38-4ubuntu2.8]
+libcups2/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 amd64 [upgradable from: 2.4.1op1-1ubuntu4.11]
+libcupsfilters1/jammy-security,jammy-updates 1.28.15-0ubuntu1.5 amd64 [upgradable from: 1.28.15-0ubuntu1.4]
+libcupsimage2/jammy-security,jammy-updates 2.4.1op1-1ubuntu4.21 amd64 [upgradable from: 2.4.1op1-1ubuntu4.11]
+libcurl3-gnutls/jammy-security,jammy-updates 7.81.0-1ubuntu1.30 amd64 [upgradable from: 7.81.0-1ubuntu1.20]
+libcurl4/jammy-security,jammy-updates 7.81.0-1ubuntu1.30 amd64 [upgradable from: 7.81.0-1ubuntu1.20]
+libdconf1/jammy-updates 0.40.0-3ubuntu0.1 amd64 [upgradable from: 0.40.0-3]
+libdjvulibre-text/jammy-security,jammy-updates 3.5.28-2ubuntu0.22.04.2 all [upgradable from: 3.5.28-2build2]
+libdjvulibre21/jammy-security,jammy-updates 3.5.28-2ubuntu0.22.04.2 amd64 [upgradable from: 3.5.28-2build2]
+libdpkg-perl/jammy-security,jammy-updates 1.21.1ubuntu2.6 all [upgradable from: 1.21.1ubuntu2.3]
+libebackend-1.2-10/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 amd64 [upgradable from: 3.44.4-0ubuntu1.1]
+libebook-1.2-20/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 amd64 [upgradable from: 3.44.4-0ubuntu1.1]
+libebook-contacts-1.2-3/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 amd64 [upgradable from: 3.44.4-0ubuntu1.1]
+libecal-2.0-1/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 amd64 [upgradable from: 3.44.4-0ubuntu1.1]
+libedata-book-1.2-26/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 amd64 [upgradable from: 3.44.4-0ubuntu1.1]
+libedata-cal-2.0-1/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 amd64 [upgradable from: 3.44.4-0ubuntu1.1]
+libedataserver-1.2-26/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 amd64 [upgradable from: 3.44.4-0ubuntu1.1]
+libedataserverui-1.2-3/jammy-security,jammy-updates 3.44.4-0ubuntu1.2 amd64 [upgradable from: 3.44.4-0ubuntu1.1]
+libegl-mesa0/jammy-security,jammy-updates 23.2.1-1ubuntu3.1~22.04.4 amd64 [upgradable from: 22.0.5-0ubuntu0.1]
+libevent-2.1-7/jammy-security,jammy-updates 2.1.12-stable-1ubuntu0.2 amd64 [upgradable from: 2.1.12-stable-1build3]
+libevolution/jammy-security,jammy-updates 3.44.4-0ubuntu2.1 amd64 [upgradable from: 3.44.4-0ubuntu2]
+libexif12/jammy-security,jammy-updates 0.6.24-1ubuntu0.22.04.1 amd64 [upgradable from: 0.6.24-1build1]
+libexiv2-27/jammy-security,jammy-updates 0.27.5-3ubuntu1.3 amd64 [upgradable from: 0.27.5-3ubuntu1]
+libexpat1-dev/jammy-security,jammy-updates 2.4.7-1ubuntu0.9 amd64 [upgradable from: 2.4.7-1ubuntu0.6]
+libexpat1/jammy-security,jammy-updates 2.4.7-1ubuntu0.9 amd64 [upgradable from: 2.4.7-1ubuntu0.6]
+libfdisk1/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+libfile-find-rule-perl/jammy-security,jammy-updates 0.34-1ubuntu0.22.04.1 all [upgradable from: 0.34-1]
+libfontembed1/jammy-security,jammy-updates 1.28.15-0ubuntu1.5 amd64 [upgradable from: 1.28.15-0ubuntu1.4]
+libfreetype6/jammy-security,jammy-updates 2.11.1+dfsg-1ubuntu0.4 amd64 [upgradable from: 2.11.1+dfsg-1ubuntu0.3]
+libgbm1/jammy-security,jammy-updates 23.2.1-1ubuntu3.1~22.04.4 amd64 [upgradable from: 22.0.5-0ubuntu0.1]
+libgcc-11-dev/jammy-security,jammy-updates 11.4.0-1ubuntu1~22.04.3 amd64 [upgradable from: 11.4.0-1ubuntu1~22.04]
+libgcc-s1/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+libgcrypt20/jammy-security,jammy-updates 1.9.4-3ubuntu3.3 amd64 [upgradable from: 1.9.4-3ubuntu3]
+libgdk-pixbuf-2.0-0/jammy-security,jammy-updates 2.42.8+dfsg-1ubuntu0.5 amd64 [upgradable from: 2.42.8+dfsg-1ubuntu0.3]
+libgdk-pixbuf2.0-bin/jammy-security,jammy-updates 2.42.8+dfsg-1ubuntu0.5 amd64 [upgradable from: 2.42.8+dfsg-1ubuntu0.3]
+libgdk-pixbuf2.0-common/jammy-security,jammy-updates 2.42.8+dfsg-1ubuntu0.5 all [upgradable from: 2.42.8+dfsg-1ubuntu0.3]
+libgfortran5/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+libgif7/jammy-security,jammy-updates 5.1.9-2ubuntu0.3 amd64 [upgradable from: 5.1.9-2ubuntu0.1]
+libgl1-amber-dri/jammy-security,jammy-updates 21.3.9-0ubuntu1~22.04.2 amd64 [upgradable from: 21.3.7-0ubuntu1]
+libgl1-mesa-dri/jammy-security,jammy-updates 23.2.1-1ubuntu3.1~22.04.4 amd64 [upgradable from: 22.0.5-0ubuntu0.1]
+libglapi-mesa/jammy-security,jammy-updates 23.2.1-1ubuntu3.1~22.04.4 amd64 [upgradable from: 22.0.5-0ubuntu0.1]
+libglib2.0-0/jammy-updates 2.72.4-0ubuntu2.11 amd64 [upgradable from: 2.72.4-0ubuntu2.5]
+libglib2.0-bin/jammy-updates 2.72.4-0ubuntu2.11 amd64 [upgradable from: 2.72.4-0ubuntu2.5]
+libglib2.0-data/jammy-updates 2.72.4-0ubuntu2.11 all [upgradable from: 2.72.4-0ubuntu2.5]
+libglx-mesa0/jammy-security,jammy-updates 23.2.1-1ubuntu3.1~22.04.4 amd64 [upgradable from: 22.0.5-0ubuntu0.1]
+libgnutls30/jammy-security,jammy-updates 3.7.3-4ubuntu1.9 amd64 [upgradable from: 3.7.3-4ubuntu1.6]
+libgomp1/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+libgphoto2-6/jammy-security,jammy-updates 2.5.27-1ubuntu0.2 amd64 [upgradable from: 2.5.27-1build2]
+libgphoto2-l10n/jammy-security,jammy-updates 2.5.27-1ubuntu0.2 all [upgradable from: 2.5.27-1build2]
+libgphoto2-port12/jammy-security,jammy-updates 2.5.27-1ubuntu0.2 amd64 [upgradable from: 2.5.27-1build2]
+libgraphite2-3/jammy-security,jammy-updates 1.3.14-1ubuntu0.1 amd64 [upgradable from: 1.3.14-1build2]
+libgs9-common/jammy-security,jammy-updates 9.55.0~dfsg1-0ubuntu5.15 all [upgradable from: 9.55.0~dfsg1-0ubuntu5.11]
+libgs9/jammy-security,jammy-updates 9.55.0~dfsg1-0ubuntu5.15 amd64 [upgradable from: 9.55.0~dfsg1-0ubuntu5.11]
+libgssapi-krb5-2/jammy-updates 1.19.2-2ubuntu0.10 amd64 [upgradable from: 1.19.2-2ubuntu0.7]
+libgstreamer-gl1.0-0/jammy-security,jammy-updates 1.20.1-1ubuntu0.9 amd64 [upgradable from: 1.20.1-1ubuntu0.4]
+libgstreamer-plugins-base1.0-0/jammy-security,jammy-updates 1.20.1-1ubuntu0.9 amd64 [upgradable from: 1.20.1-1ubuntu0.4]
+libgstreamer-plugins-good1.0-0/jammy-security,jammy-updates 1.20.3-0ubuntu1.11 amd64 [upgradable from: 1.20.3-0ubuntu1.3]
+libgstreamer1.0-0/jammy-security,jammy-updates 1.20.3-0ubuntu1.2 amd64 [upgradable from: 1.20.3-0ubuntu1.1]
+libhpmud0/jammy-security,jammy-updates 3.21.12+dfsg0-1ubuntu0.4 amd64 [upgradable from: 3.21.12+dfsg0-1]
+libhtml-parser-perl/jammy-security,jammy-updates 3.76-1ubuntu0.1 amd64 [upgradable from: 3.76-1build2]
+libhttp-daemon-perl/jammy-security,jammy-updates 6.13-1ubuntu0.2 all [upgradable from: 6.13-1ubuntu0.1]
+libhttp-date-perl/jammy-security,jammy-updates 6.05-1ubuntu0.1 all [upgradable from: 6.05-1]
+libidn12/jammy-security,jammy-updates 1.38-4ubuntu1.1 amd64 [upgradable from: 1.38-4ubuntu1]
+libinput-bin/jammy-security,jammy-updates 1.20.0-1ubuntu0.4 amd64 [upgradable from: 1.20.0-1ubuntu0.3]
+libinput10/jammy-security,jammy-updates 1.20.0-1ubuntu0.4 amd64 [upgradable from: 1.20.0-1ubuntu0.3]
+libipa-hbac0/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+libitm1/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+libjavascriptcoregtk-4.0-18/jammy-security,jammy-updates 2.50.4-0ubuntu0.22.04.1 amd64 [upgradable from: 2.48.3-0ubuntu0.22.04.1]
+libjbig2dec0/jammy-security,jammy-updates 0.19-3ubuntu0.1 amd64 [upgradable from: 0.19-3build2]
+libjcat1/jammy-updates 0.2.3-1~ubuntu0.22.04.1 amd64 [upgradable from: 0.1.9-1]
+libk5crypto3/jammy-updates 1.19.2-2ubuntu0.10 amd64 [upgradable from: 1.19.2-2ubuntu0.7]
+libklibc/jammy-security,jammy-updates 2.0.10-4ubuntu0.2 amd64 [upgradable from: 2.0.10-4ubuntu0.1]
+libkmod2/jammy-security,jammy-updates 29-1ubuntu1.1 amd64 [upgradable from: 29-1ubuntu1]
+libkpathsea6/jammy-security,jammy-updates 2021.20210626.59705-1ubuntu0.3 amd64 [upgradable from: 2021.20210626.59705-1ubuntu0.2]
+libkrb5-3/jammy-updates 1.19.2-2ubuntu0.10 amd64 [upgradable from: 1.19.2-2ubuntu0.7]
+libkrb5support0/jammy-updates 1.19.2-2ubuntu0.10 amd64 [upgradable from: 1.19.2-2ubuntu0.7]
+liblcms2-2/jammy-security,jammy-updates 2.12~rc1-2ubuntu0.1 amd64 [upgradable from: 2.12~rc1-2build2]
+liblcms2-utils/jammy-security,jammy-updates 2.12~rc1-2ubuntu0.1 amd64 [upgradable from: 2.12~rc1-2build2]
+libldap-2.5-0/jammy-updates 2.5.20+dfsg-0ubuntu0.22.04.1 amd64 [upgradable from: 2.5.19+dfsg-0ubuntu0.22.04.1]
+libldap-common/jammy-updates 2.5.20+dfsg-0ubuntu0.22.04.1 all [upgradable from: 2.5.19+dfsg-0ubuntu0.22.04.1]
+liblsan0/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+liblzma5/jammy-security,jammy-updates 5.2.5-2ubuntu1.2 amd64 [upgradable from: 5.2.5-2ubuntu1]
+libmalcontent-0-0/jammy-updates 0.10.4-1ubuntu0.22.04.1 amd64 [upgradable from: 0.10.4-1ubuntu0.22.04]
+libmount1/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+libmspack0/jammy-security,jammy-updates 0.10.1-2ubuntu0.1 amd64 [upgradable from: 0.10.1-2build2]
+libncurses6/jammy-security,jammy-updates 6.3-2ubuntu0.3 amd64 [upgradable from: 6.3-2ubuntu0.1]
+libncursesw6/jammy-security,jammy-updates 6.3-2ubuntu0.3 amd64 [upgradable from: 6.3-2ubuntu0.1]
+libnetplan0/jammy-updates 0.107.1-3ubuntu0.22.04.5 amd64 [upgradable from: 0.106.1-7ubuntu0.22.04.4]
+libnfs13/jammy-security,jammy-updates 4.0.0-1ubuntu0.2 amd64 [upgradable from: 4.0.0-1build2]
+libnftables1/jammy-updates 1.0.2-1ubuntu3.1 amd64 [upgradable from: 1.0.2-1ubuntu3]
+libnghttp2-14/jammy-security,jammy-updates 1.43.0-1ubuntu0.4 amd64 [upgradable from: 1.43.0-1ubuntu0.2]
+libnm0/jammy-updates 1.36.6-0ubuntu2.5 amd64 [upgradable from: 1.36.6-0ubuntu2.1]
+libnss-sss/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+libnss-systemd/jammy-security,jammy-updates 249.11-0ubuntu3.23 amd64 [upgradable from: 249.11-0ubuntu3.16]
+libnss3/jammy-security,jammy-updates 2:3.98-0ubuntu0.22.04.5 amd64 [upgradable from: 2:3.98-0ubuntu0.22.04.2]
+libntfs-3g89/jammy-security,jammy-updates 1:2021.8.22-3ubuntu1.4 amd64 [upgradable from: 1:2021.8.22-3ubuntu1.2]
+libnvpair3linux/jammy-security,jammy-updates 2.1.5-1ubuntu6~22.04.7 amd64 [upgradable from: 2.1.5-1ubuntu6~22.04.5]
+libobjc4/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+libopenjp2-7/jammy-security,jammy-updates 2.4.0-6ubuntu0.5 amd64 [upgradable from: 2.4.0-6ubuntu0.3]
+libp11-kit0/jammy-security,jammy-updates 0.24.0-6ubuntu0.1 amd64 [upgradable from: 0.24.0-6build1]
+libpackagekit-glib2-18/jammy-security,jammy-updates 1.2.5-2ubuntu3.1 amd64 [upgradable from: 1.2.5-2ubuntu3]
+libpam-cap/jammy-security,jammy-updates 1:2.44-1ubuntu0.22.04.3 amd64 [upgradable from: 1:2.44-1ubuntu0.22.04.2]
+libpam-modules-bin/jammy-security,jammy-updates 1.4.0-11ubuntu2.8 amd64 [upgradable from: 1.4.0-11ubuntu2.6]
+libpam-modules/jammy-security,jammy-updates 1.4.0-11ubuntu2.8 amd64 [upgradable from: 1.4.0-11ubuntu2.6]
+libpam-runtime/jammy-security,jammy-updates 1.4.0-11ubuntu2.8 all [upgradable from: 1.4.0-11ubuntu2.6]
+libpam-sss/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+libpam-systemd/jammy-security,jammy-updates 249.11-0ubuntu3.23 amd64 [upgradable from: 249.11-0ubuntu3.16]
+libpam0g/jammy-security,jammy-updates 1.4.0-11ubuntu2.8 amd64 [upgradable from: 1.4.0-11ubuntu2.6]
+libpcap0.8/jammy-security,jammy-updates 1.10.1-4ubuntu1.22.04.2 amd64 [upgradable from: 1.10.1-4ubuntu1.22.04.1]
+libpcre2-16-0/jammy-security,jammy-updates 10.39-3ubuntu0.2 amd64 [upgradable from: 10.39-3ubuntu0.1]
+libpcre2-32-0/jammy-security,jammy-updates 10.39-3ubuntu0.2 amd64 [upgradable from: 10.39-3ubuntu0.1]
+libpcre2-8-0/jammy-security,jammy-updates 10.39-3ubuntu0.2 amd64 [upgradable from: 10.39-3ubuntu0.1]
+libperl5.34/jammy-security,jammy-updates 5.34.0-3ubuntu1.10 amd64 [upgradable from: 5.34.0-3ubuntu1.4]
+libpipewire-0.3-0/jammy-security,jammy-updates 0.3.48-1ubuntu3.2 amd64 [upgradable from: 0.3.48-1ubuntu3]
+libpipewire-0.3-common/jammy-security,jammy-updates 0.3.48-1ubuntu3.2 all [upgradable from: 0.3.48-1ubuntu3]
+libpipewire-0.3-modules/jammy-security,jammy-updates 0.3.48-1ubuntu3.2 amd64 [upgradable from: 0.3.48-1ubuntu3]
+libpng16-16/jammy-security,jammy-updates 1.6.37-3ubuntu0.7 amd64 [upgradable from: 1.6.37-3build5]
+libpolkit-agent-1-0/jammy-security,jammy-updates 0.105-33ubuntu0.2 amd64 [upgradable from: 0.105-33]
+libpolkit-gobject-1-0/jammy-security,jammy-updates 0.105-33ubuntu0.2 amd64 [upgradable from: 0.105-33]
+libpoppler-cpp0v5/jammy-security,jammy-updates 22.02.0-2ubuntu0.15 amd64 [upgradable from: 22.02.0-2ubuntu0.8]
+libpoppler-glib8/jammy-security,jammy-updates 22.02.0-2ubuntu0.15 amd64 [upgradable from: 22.02.0-2ubuntu0.8]
+libpoppler118/jammy-security,jammy-updates 22.02.0-2ubuntu0.15 amd64 [upgradable from: 22.02.0-2ubuntu0.8]
+libprotobuf-lite23/jammy-security,jammy-updates 3.12.4-1ubuntu7.22.04.6 amd64 [upgradable from: 3.12.4-1ubuntu7.22.04.2]
+libprotobuf23/jammy-security,jammy-updates 3.12.4-1ubuntu7.22.04.6 amd64 [upgradable from: 3.12.4-1ubuntu7.22.04.2]
+libpython3.10-dev/jammy-security,jammy-updates 3.10.12-1~22.04.18 amd64 [upgradable from: 3.10.12-1~22.04.10]
+libpython3.10-minimal/jammy-security,jammy-updates 3.10.12-1~22.04.18 amd64 [upgradable from: 3.10.12-1~22.04.10]
+libpython3.10-stdlib/jammy-security,jammy-updates 3.10.12-1~22.04.18 amd64 [upgradable from: 3.10.12-1~22.04.10]
+libpython3.10/jammy-security,jammy-updates 3.10.12-1~22.04.18 amd64 [upgradable from: 3.10.12-1~22.04.10]
+libqpdf28/jammy-updates 10.6.3-1ubuntu0.1 amd64 [upgradable from: 10.6.3-1]
+libquadmath0/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+librabbitmq4/jammy-security,jammy-updates 0.10.0-1ubuntu2.2 amd64 [upgradable from: 0.10.0-1ubuntu2]
+libraw20/jammy-security,jammy-updates 0.20.2-2ubuntu2.22.04.3 amd64 [upgradable from: 0.20.2-2ubuntu2.22.04.2]
+libruby3.0/jammy-security,jammy-updates 3.0.2-7ubuntu2.14 amd64 [upgradable from: 3.0.2-7ubuntu2.10]
+libsane-hpaio/jammy-security,jammy-updates 3.21.12+dfsg0-1ubuntu0.4 amd64 [upgradable from: 3.21.12+dfsg0-1]
+libsmartcols1/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+libsmbclient/jammy-security,jammy-updates 2:4.15.13+dfsg-0ubuntu1.13 amd64 [upgradable from: 2:4.15.13+dfsg-0ubuntu1.6]
+libsnmp-base/jammy-security,jammy-updates 5.9.1+dfsg-1ubuntu2.10 all [upgradable from: 5.9.1+dfsg-1ubuntu2.8]
+libsnmp40/jammy-security,jammy-updates 5.9.1+dfsg-1ubuntu2.10 amd64 [upgradable from: 5.9.1+dfsg-1ubuntu2.8]
+libsodium23/jammy-security,jammy-updates 1.0.18-1ubuntu0.22.04.1 amd64 [upgradable from: 1.0.18-1build2]
+libsoup-gnome2.4-1/jammy-security,jammy-updates 2.74.2-3ubuntu0.10 amd64 [upgradable from: 2.74.2-3ubuntu0.5]
+libsoup2.4-1/jammy-security,jammy-updates 2.74.2-3ubuntu0.10 amd64 [upgradable from: 2.74.2-3ubuntu0.5]
+libsoup2.4-common/jammy-security,jammy-updates 2.74.2-3ubuntu0.10 all [upgradable from: 2.74.2-3ubuntu0.5]
+libspa-0.2-modules/jammy-security,jammy-updates 0.3.48-1ubuntu3.2 amd64 [upgradable from: 0.3.48-1ubuntu3]
+libsqlite3-0/jammy-security,jammy-updates 3.37.2-2ubuntu0.8 amd64 [upgradable from: 3.37.2-2ubuntu0.4]
+libssh-4/jammy-security,jammy-updates 0.9.6-2ubuntu0.22.04.8 amd64 [upgradable from: 0.9.6-2ubuntu0.22.04.3]
+libssh-gcrypt-4/jammy-security,jammy-updates 0.9.6-2ubuntu0.22.04.8 amd64 [upgradable from: 0.9.6-2ubuntu0.22.04.3]
+libssh2-1/jammy-security,jammy-updates 1.10.0-3ubuntu0.1 amd64 [upgradable from: 1.10.0-3]
+libssl3/jammy-security,jammy-updates 3.0.2-0ubuntu1.30 amd64 [upgradable from: 3.0.2-0ubuntu1.19]
+libsss-certmap0/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+libsss-idmap0/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+libsss-nss-idmap0/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+libstdc++-11-dev/jammy-security,jammy-updates 11.4.0-1ubuntu1~22.04.3 amd64 [upgradable from: 11.4.0-1ubuntu1~22.04]
+libstdc++6/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+libsynctex2/jammy-security,jammy-updates 2021.20210626.59705-1ubuntu0.3 amd64 [upgradable from: 2021.20210626.59705-1ubuntu0.2]
+libsystemd0/jammy-security,jammy-updates 249.11-0ubuntu3.23 amd64 [upgradable from: 249.11-0ubuntu3.16]
+libtasn1-6/jammy-security,jammy-updates 4.18.0-4ubuntu0.2 amd64 [upgradable from: 4.18.0-4ubuntu0.1]
+libtiff5/jammy-security,jammy-updates 4.3.0-6ubuntu0.13 amd64 [upgradable from: 4.3.0-6ubuntu0.10]
+libtinfo6/jammy-security,jammy-updates 6.3-2ubuntu0.3 amd64 [upgradable from: 6.3-2ubuntu0.1]
+libtsan0/jammy-security,jammy-updates 11.4.0-1ubuntu1~22.04.3 amd64 [upgradable from: 11.4.0-1ubuntu1~22.04]
+libubsan1/jammy-security,jammy-updates 12.3.0-1ubuntu1~22.04.3 amd64 [upgradable from: 12.3.0-1ubuntu1~22.04]
+libudev1/jammy-security,jammy-updates 249.11-0ubuntu3.23 amd64 [upgradable from: 249.11-0ubuntu3.4]
+libudisks2-0/jammy-security,jammy-updates 2.9.4-1ubuntu2.3 amd64 [upgradable from: 2.9.4-1ubuntu2.2]
+libuuid1/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+libuutil3linux/jammy-security,jammy-updates 2.1.5-1ubuntu6~22.04.7 amd64 [upgradable from: 2.1.5-1ubuntu6~22.04.5]
+libvncclient1/jammy-security,jammy-updates 0.9.13+dfsg-3ubuntu0.2 amd64 [upgradable from: 0.9.13+dfsg-3build2]
+libvpx7/jammy-security,jammy-updates 1.11.0-2ubuntu2.5 amd64 [upgradable from: 1.11.0-2ubuntu2.4]
+libwbclient0/jammy-security,jammy-updates 2:4.15.13+dfsg-0ubuntu1.13 amd64 [upgradable from: 2:4.15.13+dfsg-0ubuntu1.6]
+libwebkit2gtk-4.0-37/jammy-security,jammy-updates 2.50.4-0ubuntu0.22.04.1 amd64 [upgradable from: 2.48.3-0ubuntu0.22.04.1]
+libwww-perl/jammy-security,jammy-updates 6.61-1ubuntu0.1 all [upgradable from: 6.61-1]
+libx11-6/jammy-security,jammy-updates 2:1.7.5-1ubuntu0.4 amd64 [upgradable from: 2:1.7.5-1ubuntu0.3]
+libx11-data/jammy-security,jammy-updates 2:1.7.5-1ubuntu0.4 all [upgradable from: 2:1.7.5-1ubuntu0.3]
+libx11-xcb1/jammy-security,jammy-updates 2:1.7.5-1ubuntu0.4 amd64 [upgradable from: 2:1.7.5-1ubuntu0.3]
+libxatracker2/jammy-security,jammy-updates 23.2.1-1ubuntu3.1~22.04.4 amd64 [upgradable from: 22.0.5-0ubuntu0.1]
+libxfont2/jammy-security,jammy-updates 1:2.0.5-1ubuntu0.2 amd64 [upgradable from: 1:2.0.5-1build1]
+libxml-parser-perl/jammy-security,jammy-updates 2.46-3ubuntu0.1 amd64 [upgradable from: 2.46-3build1]
+libxml2/jammy-security,jammy-updates 2.9.13+dfsg-1ubuntu0.14 amd64 [upgradable from: 2.9.13+dfsg-1ubuntu0.7]
+libxmlb2/jammy-updates 0.3.24-1~ubuntu0.22.04.1 amd64 [upgradable from: 0.3.6-2build1]
+libxpm4/jammy-security,jammy-updates 1:3.5.12-1ubuntu0.22.04.4 amd64 [upgradable from: 1:3.5.12-1ubuntu0.22.04.2]
+libxslt1.1/jammy-security,jammy-updates 1.1.34-4ubuntu0.22.04.5 amd64 [upgradable from: 1.1.34-4ubuntu0.22.04.4]
+libxtst6/jammy-security,jammy-updates 2:1.2.3-1ubuntu0.22.04.1 amd64 [upgradable from: 2:1.2.3-1build4]
+libyaml-libyaml-perl/jammy-security,jammy-updates 0.83+ds-1ubuntu0.22.04.1 amd64 [upgradable from: 0.83+ds-1build1]
+libyelp0/jammy-security,jammy-updates 42.1-1ubuntu0.2 amd64 [upgradable from: 42.1-1ubuntu0.1]
+libzfs4linux/jammy-security,jammy-updates 2.1.5-1ubuntu6~22.04.7 amd64 [upgradable from: 2.1.5-1ubuntu6~22.04.5]
+libzpool5linux/jammy-security,jammy-updates 2.1.5-1ubuntu6~22.04.7 amd64 [upgradable from: 2.1.5-1ubuntu6~22.04.5]
+lintian/jammy-updates 2.114.0ubuntu1.9 all [upgradable from: 2.114.0ubuntu1.6]
+linux-firmware/jammy-updates 20220329.git681281e4-0ubuntu3.42 all [upgradable from: 20220329.git681281e4-0ubuntu3.37]
+linux-generic-hwe-22.04/jammy-security,jammy-updates 6.8.0-149.149~22.04.1 amd64 [upgradable from: 6.8.0-60.63~22.04.1]
+linux-headers-generic-hwe-22.04/jammy-security,jammy-updates 6.8.0-149.149~22.04.1 amd64 [upgradable from: 6.8.0-60.63~22.04.1]
+linux-image-generic-hwe-22.04/jammy-security,jammy-updates 6.8.0-149.149~22.04.1 amd64 [upgradable from: 6.8.0-60.63~22.04.1]
+linux-libc-dev/jammy-security,jammy-updates 5.15.0-204.214 amd64 [upgradable from: 5.15.0-142.152]
+linux-tools-common/jammy-security,jammy-updates 5.15.0-204.214 all [upgradable from: 5.15.0-142.152]
+locales/jammy-security,jammy-updates 2.35-0ubuntu3.18 all [upgradable from: 2.35-0ubuntu3.10]
+lshw/jammy-updates 02.19.git.2021.06.19.996aaad9c7-2ubuntu0.22.04.1 amd64 [upgradable from: 02.19.git.2021.06.19.996aaad9c7-2build1]
+mailcap/jammy-security,jammy-updates 3.70+nmu1ubuntu1.22.04.1 all [upgradable from: 3.70+nmu1ubuntu1]
+mesa-va-drivers/jammy-security,jammy-updates 23.2.1-1ubuntu3.1~22.04.4 amd64 [upgradable from: 22.0.5-0ubuntu0.1]
+mesa-vdpau-drivers/jammy-security,jammy-updates 23.2.1-1ubuntu3.1~22.04.4 amd64 [upgradable from: 22.0.5-0ubuntu0.1]
+mesa-vulkan-drivers/jammy-security,jammy-updates 23.2.1-1ubuntu3.1~22.04.4 amd64 [upgradable from: 22.0.5-0ubuntu0.1]
+mount/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+nano/jammy-updates 6.2-1ubuntu0.3 amd64 [upgradable from: 6.2-1ubuntu0.1]
+ncurses-base/jammy-security,jammy-updates 6.3-2ubuntu0.3 all [upgradable from: 6.3-2ubuntu0.1]
+ncurses-bin/jammy-security,jammy-updates 6.3-2ubuntu0.3 amd64 [upgradable from: 6.3-2ubuntu0.1]
+ncurses-term/jammy-security,jammy-updates 6.3-2ubuntu0.3 all [upgradable from: 6.3-2ubuntu0.1]
+netplan.io/jammy-updates 0.107.1-3ubuntu0.22.04.5 amd64 [upgradable from: 0.106.1-7ubuntu0.22.04.4]
+network-manager-openvpn-gnome/jammy-updates 1.8.18-1ubuntu0.2 amd64 [upgradable from: 1.8.18-1]
+network-manager-openvpn/jammy-updates 1.8.18-1ubuntu0.2 amd64 [upgradable from: 1.8.18-1]
+network-manager/jammy-updates 1.36.6-0ubuntu2.5 amd64 [upgradable from: 1.36.6-0ubuntu2.1]
+nftables/jammy-updates 1.0.2-1ubuntu3.1 amd64 [upgradable from: 1.0.2-1ubuntu3]
+ntfs-3g/jammy-security,jammy-updates 1:2021.8.22-3ubuntu1.4 amd64 [upgradable from: 1:2021.8.22-3ubuntu1.2]
+openssl/jammy-security,jammy-updates 3.0.2-0ubuntu1.30 amd64 [upgradable from: 3.0.2-0ubuntu1.19]
+openvpn/jammy-security,jammy-updates 2.5.11-0ubuntu0.22.04.6 amd64 [upgradable from: 2.5.11-0ubuntu0.22.04.1]
+p11-kit-modules/jammy-security,jammy-updates 0.24.0-6ubuntu0.1 amd64 [upgradable from: 0.24.0-6build1]
+p11-kit/jammy-security,jammy-updates 0.24.0-6ubuntu0.1 amd64 [upgradable from: 0.24.0-6build1]
+packagekit-tools/jammy-security,jammy-updates 1.2.5-2ubuntu3.1 amd64 [upgradable from: 1.2.5-2ubuntu3]
+packagekit/jammy-security,jammy-updates 1.2.5-2ubuntu3.1 amd64 [upgradable from: 1.2.5-2ubuntu3]
+perl-base/jammy-security,jammy-updates 5.34.0-3ubuntu1.10 amd64 [upgradable from: 5.34.0-3ubuntu1.4]
+perl-modules-5.34/jammy-security,jammy-updates 5.34.0-3ubuntu1.10 all [upgradable from: 5.34.0-3ubuntu1.4]
+perl/jammy-security,jammy-updates 5.34.0-3ubuntu1.10 amd64 [upgradable from: 5.34.0-3ubuntu1.4]
+pipewire-bin/jammy-security,jammy-updates 0.3.48-1ubuntu3.2 amd64 [upgradable from: 0.3.48-1ubuntu3]
+pipewire/jammy-security,jammy-updates 0.3.48-1ubuntu3.2 amd64 [upgradable from: 0.3.48-1ubuntu3]
+pkexec/jammy-security,jammy-updates 0.105-33ubuntu0.2 amd64 [upgradable from: 0.105-33]
+policykit-1/jammy-security,jammy-updates 0.105-33ubuntu0.2 amd64 [upgradable from: 0.105-33]
+polkitd/jammy-security,jammy-updates 0.105-33ubuntu0.2 amd64 [upgradable from: 0.105-33]
+poppler-utils/jammy-security,jammy-updates 22.02.0-2ubuntu0.15 amd64 [upgradable from: 22.02.0-2ubuntu0.8]
+powermgmt-base/jammy-updates 1.36ubuntu0.22.04.1 all [upgradable from: 1.36]
+printer-driver-hpcups/jammy-security,jammy-updates 3.21.12+dfsg0-1ubuntu0.4 amd64 [upgradable from: 3.21.12+dfsg0-1]
+printer-driver-postscript-hp/jammy-security,jammy-updates 3.21.12+dfsg0-1ubuntu0.4 amd64 [upgradable from: 3.21.12+dfsg0-1]
+python-apt-common/jammy-security,jammy-updates 2.4.0ubuntu4.1 all [upgradable from: 2.4.0ubuntu4]
+python3-apport/jammy-security,jammy-updates 2.20.11-0ubuntu82.10 all [upgradable from: 2.20.11-0ubuntu82.8]
+python3-apt/jammy-security,jammy-updates 2.4.0ubuntu4.1 amd64 [upgradable from: 2.4.0ubuntu4]
+python3-cryptography/jammy-security,jammy-updates 3.4.8-1ubuntu2.4 amd64 [upgradable from: 3.4.8-1ubuntu2.2]
+python3-distro-info/jammy-updates 1.1ubuntu0.3 all [upgradable from: 1.1ubuntu0.2]
+python3-distupgrade/jammy-updates 1:22.04.21 all [upgradable from: 1:22.04.20]
+python3-httplib2/jammy-security,jammy-updates 0.20.2-2ubuntu0.1 all [upgradable from: 0.20.2-2]
+python3-jwt/jammy-security,jammy-updates 2.3.0-1ubuntu0.7 all [upgradable from: 2.3.0-1ubuntu0.2]
+python3-pil/jammy-security,jammy-updates 9.0.1-1ubuntu0.7 amd64 [upgradable from: 9.0.1-1ubuntu0.3]
+python3-pip/jammy-security,jammy-updates 22.0.2+dfsg-1ubuntu0.7 all [upgradable from: 22.0.2+dfsg-1ubuntu0.6]
+python3-problem-report/jammy-security,jammy-updates 2.20.11-0ubuntu82.10 all [upgradable from: 2.20.11-0ubuntu82.8]
+python3-samba/jammy-security,jammy-updates 2:4.15.13+dfsg-0ubuntu1.13 amd64 [upgradable from: 2:4.15.13+dfsg-0ubuntu1.6]
+python3-sss/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+python3-urllib3/jammy-security,jammy-updates 1.26.5-1~exp1ubuntu0.8 all [upgradable from: 1.26.5-1~exp1ubuntu0.3]
+python3.10-dev/jammy-security,jammy-updates 3.10.12-1~22.04.18 amd64 [upgradable from: 3.10.12-1~22.04.10]
+python3.10-minimal/jammy-security,jammy-updates 3.10.12-1~22.04.18 amd64 [upgradable from: 3.10.12-1~22.04.10]
+python3.10/jammy-security,jammy-updates 3.10.12-1~22.04.18 amd64 [upgradable from: 3.10.12-1~22.04.10]
+rfkill/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+rsync/jammy-security,jammy-updates 3.2.7-0ubuntu0.22.04.7 amd64 [upgradable from: 3.2.7-0ubuntu0.22.04.4]
+rsyslog/jammy-security,jammy-updates 8.2112.0-2ubuntu2.5 amd64 [upgradable from: 8.2112.0-2ubuntu2.2]
+ruby-rubygems/jammy-security,jammy-updates 3.3.5-2ubuntu1.2 all [upgradable from: 3.3.5-2]
+ruby-webrick/jammy-security,jammy-updates 1.7.0-3ubuntu0.2 all [upgradable from: 1.7.0-3ubuntu0.1]
+ruby3.0/jammy-security,jammy-updates 3.0.2-7ubuntu2.14 amd64 [upgradable from: 3.0.2-7ubuntu2.10]
+samba-common-bin/jammy-security,jammy-updates 2:4.15.13+dfsg-0ubuntu1.13 amd64 [upgradable from: 2:4.15.13+dfsg-0ubuntu1.6]
+samba-common/jammy-security,jammy-updates 2:4.15.13+dfsg-0ubuntu1.13 all [upgradable from: 2:4.15.13+dfsg-0ubuntu1.6]
+samba-dsdb-modules/jammy-security,jammy-updates 2:4.15.13+dfsg-0ubuntu1.13 amd64 [upgradable from: 2:4.15.13+dfsg-0ubuntu1.6]
+samba-libs/jammy-security,jammy-updates 2:4.15.13+dfsg-0ubuntu1.13 amd64 [upgradable from: 2:4.15.13+dfsg-0ubuntu1.6]
+sed/jammy-security,jammy-updates 4.8-1ubuntu2.1 amd64 [upgradable from: 4.8-1ubuntu2]
+smbclient/jammy-security,jammy-updates 2:4.15.13+dfsg-0ubuntu1.13 amd64 [upgradable from: 2:4.15.13+dfsg-0ubuntu1.6]
+snapd/jammy-updates 2.78+ubuntu22.04 amd64 [upgradable from: 2.67.1+22.04]
+spice-vdagent/jammy-security,jammy-updates 0.22.1-1ubuntu0.1 amd64 [upgradable from: 0.22.1-1]
+ssh/jammy-security,jammy-updates 1:8.9p1-3ubuntu0.18 all [upgradable from: 1:8.9p1-3ubuntu0.13]
+sssd-ad-common/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+sssd-ad/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+sssd-common/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+sssd-ipa/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+sssd-krb5-common/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+sssd-krb5/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+sssd-ldap/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+sssd-proxy/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+sssd/jammy-security,jammy-updates 2.6.3-1ubuntu3.9 amd64 [upgradable from: 2.6.3-1ubuntu3.5]
+sudo/jammy-security,jammy-updates 1.9.9-1ubuntu2.7 amd64 [upgradable from: 1.9.9-1ubuntu2.4]
+systemd-sysv/jammy-security,jammy-updates 249.11-0ubuntu3.23 amd64 [upgradable from: 249.11-0ubuntu3.16]
+systemd-timesyncd/jammy-security,jammy-updates 249.11-0ubuntu3.23 amd64 [upgradable from: 249.11-0ubuntu3.16]
+systemd/jammy-security,jammy-updates 249.11-0ubuntu3.23 amd64 [upgradable from: 249.11-0ubuntu3.16]
+tar/jammy-security,jammy-updates 1.34+dfsg-1ubuntu0.1.22.04.6 amd64 [upgradable from: 1.34+dfsg-1ubuntu0.1.22.04.2]
+thunderbird/jammy 1:140.17.0+build3-0ubuntu0.22.04.1~mt1 amd64 [upgradable from: 1:128.12.0+build1-0ubuntu0.22.04.1~mt1]
+transmission-common/jammy-security,jammy-updates 3.00-2ubuntu2.2 all [upgradable from: 3.00-2ubuntu2.1]
+transmission-gtk/jammy-security,jammy-updates 3.00-2ubuntu2.2 amd64 [upgradable from: 3.00-2ubuntu2.1]
+tzdata/jammy-security,jammy-updates 2026e-0ubuntu0.22.04.1 all [upgradable from: 2025b-0ubuntu0.22.04.1]
+ubiquity-frontend-gtk-panel/jammy-updates 22.04.21 amd64 [upgradable from: 22.04.18]
+ubiquity-frontend-gtk/jammy-updates 22.04.21 amd64 [upgradable from: 22.04.18]
+ubiquity-ubuntu-artwork/jammy-updates 22.04.21 all [upgradable from: 22.04.18]
+ubiquity/jammy-updates 22.04.21 amd64 [upgradable from: 22.04.18]
+ubuntu-advantage-tools/jammy-updates 38ubuntu0~22.04 amd64 [upgradable from: 27.13.6~22.04.1]
+ubuntu-drivers-common/jammy-updates 1:0.9.6.2~0.22.04.11 amd64 [upgradable from: 1:0.9.6.2~0.22.04.8]
+ubuntu-minimal/jammy-updates 1.481.5 amd64 [upgradable from: 1.481.4]
+ubuntu-standard/jammy-updates 1.481.5 amd64 [upgradable from: 1.481.4]
+udev/jammy-security,jammy-updates 249.11-0ubuntu3.23 amd64 [upgradable from: 249.11-0ubuntu3.4]
+udisks2/jammy-security,jammy-updates 2.9.4-1ubuntu2.3 amd64 [upgradable from: 2.9.4-1ubuntu2.2]
+usbmuxd/jammy-security,jammy-updates 1.1.1-2ubuntu0.1 amd64 [upgradable from: 1.1.1-2build2]
+util-linux/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+uuid-runtime/jammy-security,jammy-updates 2.37.2-4ubuntu3.6 amd64 [upgradable from: 2.37.2-4ubuntu3.4]
+vim-common/jammy-security,jammy-updates 2:8.2.3995-1ubuntu2.36 all [upgradable from: 2:8.2.3995-1ubuntu2.24]
+vim-tiny/jammy-security,jammy-updates 2:8.2.3995-1ubuntu2.36 amd64 [upgradable from: 2:8.2.3995-1ubuntu2.24]
+wget/jammy-security,jammy-updates 1.21.2-2ubuntu1.5 amd64 [upgradable from: 1.21.2-2ubuntu1.1]
+wireless-regdb/jammy-security,jammy-updates 2026.05.30-0ubuntu1~22.04.1 all [upgradable from: 2024.10.07-0ubuntu1~22.04.1]
+wpasupplicant/jammy-updates 2:2.10-6ubuntu2.4 amd64 [upgradable from: 2:2.10-6ubuntu2.2]
+xdg-dbus-proxy/jammy-security,jammy-updates 0.1.3-1ubuntu0.1 amd64 [upgradable from: 0.1.3-1]
+xfsprogs/jammy-updates 5.13.0-1ubuntu2.2 amd64 [upgradable from: 5.13.0-1ubuntu2.1]
+xserver-common/jammy-security,jammy-updates 2:21.1.4-2ubuntu1.7~22.04.16 all [upgradable from: 2:21.1.4-2ubuntu1.7~22.04.15]
+xserver-xorg-core/jammy-security,jammy-updates 2:21.1.4-2ubuntu1.7~22.04.16 amd64 [upgradable from: 2:21.1.4-2ubuntu1.7~22.04.15]
+xserver-xorg-legacy/jammy-security,jammy-updates 2:21.1.4-2ubuntu1.7~22.04.16 amd64 [upgradable from: 2:21.1.4-2ubuntu1.7~22.04.15]
+xxd/jammy-security,jammy-updates 2:8.2.3995-1ubuntu2.36 amd64 [upgradable from: 2:8.2.3995-1ubuntu2.24]
+xz-utils/jammy-security,jammy-updates 5.2.5-2ubuntu1.2 amd64 [upgradable from: 5.2.5-2ubuntu1]
+yelp/jammy-security,jammy-updates 42.1-1ubuntu0.2 amd64 [upgradable from: 42.1-1ubuntu0.1]
+zfs-initramfs/jammy-security,jammy-updates 2.1.5-1ubuntu6~22.04.7 amd64 [upgradable from: 2.1.5-1ubuntu6~22.04.5]
+zfs-zed/jammy-security,jammy-updates 2.1.5-1ubuntu6~22.04.7 amd64 [upgradable from: 2.1.5-1ubuntu6~22.04.5]
+zfsutils-linux/jammy-security,jammy-updates 2.1.5-1ubuntu6~22.04.7 amd64 [upgradable from: 2.1.5-1ubuntu6~22.04.5]
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done 
+
+cmd : apt list '?obsolete'
+
+output :  apt list '?obsolete'
+Listing... Done
+avidemux-common/now 1:2.8.1-1~xtradeb1 all [installed,local]
+avidemux-qt-data/now 1:2.8.1-1~xtradeb1 all [installed,local]
+avidemux-qt/now 1:2.8.1-1~xtradeb1 amd64 [installed,local]
+curlew/now 0.2.5-1 all [installed,local]
+group-service/now 1.3.0-3 amd64 [installed,local]
+libavidemux6-qt/now 1:2.8.1-1~xtradeb1 amd64 [installed,local]
+libavidemux6/now 1:2.8.1-1~xtradeb1 amd64 [installed,local]
+libgroup-service1/now 1.3.0-3 amd64 [installed,local]
+libobasis7.0-base/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-calc/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-core/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-draw/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-en-us/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-extension-beanshell-script-provider/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-extension-javascript-script-provider/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-extension-mediawiki-publisher/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-extension-nlpsolver/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-extension-pdf-import/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-extension-report-builder/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-firebird/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-gnome-integration/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-graphicfilter/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-images/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-impress/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-kde-integration/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-librelogo/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-libreofficekit-data/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-math/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-ogltrans/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-onlineupdate/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-ooofonts/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-ooolinguistic/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-postgresql-sdbc/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-python-script-provider/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-pyuno/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-writer/now 7.0.6.2-2 amd64 [installed,local]
+libobasis7.0-xsltfilter/now 7.0.6.2-2 amd64 [installed,local]
+libpurple-telegram-tdlib/now 0.8.1-1 amd64 [installed,local]
+libreoffice7.0-base/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0-calc/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0-debian-menus/now 7.0.6-2 all [installed,local]
+libreoffice7.0-dict-en/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0-dict-es/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0-dict-fr/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0-draw/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0-en-us/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0-impress/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0-math/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0-ure/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0-writer/now 7.0.6.2-2 amd64 [installed,local]
+libreoffice7.0/now 7.0.6.2-2 amd64 [installed,local]
+libssl1.1/now 1.1.1f-1ubuntu2 amd64 [installed,local]
+libwebp6/now 0.6.1-2.1+deb11u2 amd64 [installed,local]
+mate-user-admin/now 1.7.0-1 amd64 [installed,local]
+mintstick/now 1.5.2 all [installed,local]
+
+
+cmd package output simulation
+
+sudo apt-get -s full-upgrade 
+
+output: The following packages were automatically installed and are no longer required:
+  libfwupdplugin5 libgcab-1.0-0 libllvm13 libsmbios-c2
+Use 'sudo apt autoremove' to remove them.
+The following NEW packages will be installed:
+  ambiant-mate-icon-themes gtk2-engines jq libdistro-info-perl libflashrom1 libftdi1-2 libfwupd3 libjq1 libllvm15 libonig5 linux-headers-6.8.0-149-generic
+  linux-hwe-6.8-headers-6.8.0-149 linux-hwe-6.8-tools-6.8.0-149 linux-image-6.8.0-149-generic linux-modules-6.8.0-149-generic
+  linux-modules-extra-6.8.0-149-generic linux-tools-6.8.0-149-generic mate-themes netplan-generator python3-netplan systemd-hwe-hwdb ubuntu-pro-client
+  ubuntu-pro-client-l10n
+The following packages have been kept back:
+  gnome-session-canberra ubiquity ubiquity-frontend-gtk ubiquity-frontend-gtk-panel ubiquity-ubuntu-artwork
+The following packages will be upgraded:
+  accountsservice ambiant-mate-gtk-themes apparmor apt apt-utils avahi-autoipd avahi-daemon avahi-utils bind9-dnsutils bind9-host bind9-libs binutils
+  binutils-common binutils-x86-64-linux-gnu bluez bluez-cups bluez-obexd bsdextrautils bsdutils bubblewrap bzip2 ca-certificates caca-utils cifs-utils
+  coco-patcher coreutils cpio cpp-11 cups cups-browsed cups-bsd cups-client cups-common cups-core-drivers cups-daemon cups-filters cups-filters-core-drivers
+  cups-ipp-utils cups-ppdc cups-server-common dconf-cli dconf-gsettings-backend dconf-service diffutils dirmngr distro-info distro-info-data dnsmasq-base
+  dpkg dpkg-dev eject evolution evolution-common evolution-data-server evolution-data-server-common evolution-plugin-bogofilter evolution-plugin-pstimport
+  evolution-plugins fdisk firefox fonts-opensymbol fwupd g++-11 gcc-11 gcc-11-base gcc-12-base ghostscript ghostscript-x gir1.2-gdkpixbuf-2.0
+  gir1.2-gst-plugins-base-1.0 gir1.2-gstreamer-1.0 gir1.2-javascriptcoregtk-4.0 gir1.2-nm-1.0 gir1.2-packagekitglib-1.0 gir1.2-polkit-1.0 gir1.2-soup-2.4
+  gir1.2-udisks-2.0 gir1.2-webkit2-4.0 git git-man gnupg gnupg-l10n gnupg-utils gpg gpg-agent gpg-wks-client gpg-wks-server gpgconf gpgsm gpgv
+  grub-customizer gstreamer1.0-alsa gstreamer1.0-gl gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-pulseaudio gstreamer1.0-x gvfs
+  gvfs-backends gvfs-common gvfs-daemons gvfs-fuse gvfs-libs gzip hplip hplip-data intel-microcode iproute2 iputils-ping iputils-tracepath klibc-utils kmod
+  ldap-utils libabsl20210324 libaccountsservice0 libapparmor1 libapt-pkg6.0 libarchive13 libasan6 libasound2 libasound2-data libatomic1 libatopology2
+  libattr1 libaudit-common libaudit1 libauthen-sasl-perl libavahi-client3 libavahi-common-data libavahi-common3 libavahi-core7 libavahi-glib1 libbinutils
+  libblkid1 libbluetooth3 libbrotli1 libbz2-1.0 libc-ares2 libc-bin libc-dev-bin libc-devtools libc6 libc6-dbg libc6-dev libcaca0 libcairo-gobject2
+  libcairo-script-interpreter2 libcairo2 libcamel-1.2-63 libcap2 libcap2-bin libcc1-0 libconfig-inifiles-perl libcpanel-json-xs-perl libctf-nobfd0 libctf0
+  libcups2 libcupsfilters1 libcupsimage2 libcurl3-gnutls libcurl4 libdconf1 libdjvulibre-text libdjvulibre21 libdpkg-perl libebackend-1.2-10 libebook-1.2-20
+  libebook-contacts-1.2-3 libecal-2.0-1 libedata-book-1.2-26 libedata-cal-2.0-1 libedataserver-1.2-26 libedataserverui-1.2-3 libegl-mesa0 libevent-2.1-7
+  libevolution libexif12 libexiv2-27 libexpat1 libexpat1-dev libfdisk1 libfile-find-rule-perl libfontembed1 libfreetype6 libgbm1 libgcc-11-dev libgcc-s1
+  libgcrypt20 libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-bin libgdk-pixbuf2.0-common libgfortran5 libgif7 libgl1-amber-dri libgl1-mesa-dri libglapi-mesa
+  libglib2.0-0 libglib2.0-bin libglib2.0-data libglx-mesa0 libgnutls30 libgomp1 libgphoto2-6 libgphoto2-l10n libgphoto2-port12 libgraphite2-3 libgs9
+  libgs9-common libgssapi-krb5-2 libgstreamer-gl1.0-0 libgstreamer-plugins-base1.0-0 libgstreamer-plugins-good1.0-0 libgstreamer1.0-0 libhpmud0
+  libhtml-parser-perl libhttp-daemon-perl libhttp-date-perl libidn12 libinput-bin libinput10 libipa-hbac0 libitm1 libjavascriptcoregtk-4.0-18 libjbig2dec0
+  libjcat1 libk5crypto3 libklibc libkmod2 libkpathsea6 libkrb5-3 libkrb5support0 liblcms2-2 liblcms2-utils libldap-2.5-0 libldap-common liblsan0 liblzma5
+  libmalcontent-0-0 libmount1 libmspack0 libncurses6 libncursesw6 libnetplan0 libnfs13 libnftables1 libnghttp2-14 libnm0 libnss-sss libnss-systemd libnss3
+  libntfs-3g89 libnvpair3linux libobjc4 libopenjp2-7 libp11-kit0 libpackagekit-glib2-18 libpam-cap libpam-modules libpam-modules-bin libpam-runtime
+  libpam-sss libpam-systemd libpam0g libpcap0.8 libpcre2-16-0 libpcre2-32-0 libpcre2-8-0 libperl5.34 libpipewire-0.3-0 libpipewire-0.3-common
+  libpipewire-0.3-modules libpng16-16 libpolkit-agent-1-0 libpolkit-gobject-1-0 libpoppler-cpp0v5 libpoppler-glib8 libpoppler118 libprotobuf-lite23
+  libprotobuf23 libpython3.10 libpython3.10-dev libpython3.10-minimal libpython3.10-stdlib libqpdf28 libquadmath0 librabbitmq4 libraw20 libruby3.0
+  libsane-hpaio libsmartcols1 libsmbclient libsnmp-base libsnmp40 libsodium23 libsoup-gnome2.4-1 libsoup2.4-1 libsoup2.4-common libspa-0.2-modules
+  libsqlite3-0 libssh-4 libssh-gcrypt-4 libssh2-1 libssl3 libsss-certmap0 libsss-idmap0 libsss-nss-idmap0 libstdc++-11-dev libstdc++6 libsynctex2
+  libsystemd0 libtasn1-6 libtiff5 libtinfo6 libtsan0 libubsan1 libudev1 libudisks2-0 libuuid1 libuutil3linux libvncclient1 libvpx7 libwbclient0
+  libwebkit2gtk-4.0-37 libwww-perl libx11-6 libx11-data libx11-xcb1 libxatracker2 libxfont2 libxml-parser-perl libxml2 libxmlb2 libxpm4 libxslt1.1 libxtst6
+  libyaml-libyaml-perl libyelp0 libzfs4linux libzpool5linux lintian linux-firmware linux-generic-hwe-22.04 linux-headers-generic-hwe-22.04
+  linux-image-generic-hwe-22.04 linux-libc-dev linux-tools-common locales lshw mailcap mesa-va-drivers mesa-vdpau-drivers mesa-vulkan-drivers mount nano
+  ncurses-base ncurses-bin ncurses-term netplan.io network-manager network-manager-openvpn network-manager-openvpn-gnome nftables ntfs-3g openssl openvpn
+  p11-kit p11-kit-modules packagekit packagekit-tools perl perl-base perl-modules-5.34 pipewire pipewire-bin pkexec policykit-1 polkitd poppler-utils
+  powermgmt-base printer-driver-hpcups printer-driver-postscript-hp python-apt-common python3-apport python3-apt python3-cryptography python3-distro-info
+  python3-distupgrade python3-httplib2 python3-jwt python3-pil python3-pip python3-problem-report python3-samba python3-sss python3-urllib3 python3.10
+  python3.10-dev python3.10-minimal rfkill rsync rsyslog ruby-rubygems ruby-webrick ruby3.0 samba-common samba-common-bin samba-dsdb-modules samba-libs sed
+  smbclient snapd spice-vdagent ssh sssd sssd-ad sssd-ad-common sssd-common sssd-ipa sssd-krb5 sssd-krb5-common sssd-ldap sssd-proxy sudo systemd
+  systemd-sysv systemd-timesyncd tar thunderbird transmission-common transmission-gtk tzdata ubuntu-advantage-tools ubuntu-drivers-common ubuntu-minimal
+  ubuntu-standard udev udisks2 usbmuxd util-linux uuid-runtime vim-common vim-tiny wget wireless-regdb wpasupplicant xdg-dbus-proxy xfsprogs xserver-common
+  xserver-xorg-core xserver-xorg-legacy xxd xz-utils yelp zfs-initramfs zfs-zed zfsutils-linux
+456 upgraded, 23 newly installed, 0 to remove and 5 not upgraded.
+Inst bsdutils [1:2.37.2-4ubuntu3.4] (1:2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf bsdutils (1:2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst coreutils [8.32-4.1ubuntu1.2] (8.32-4.1ubuntu1.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf coreutils (8.32-4.1ubuntu1.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst diffutils [1:3.8-0ubuntu2] (1:3.8-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf diffutils (1:3.8-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libc6-dbg [2.35-0ubuntu3.10] (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libc-devtools [2.35-0ubuntu3.10] (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libc6-dev [2.35-0ubuntu3.10] (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libc-dev-bin [2.35-0ubuntu3.10] (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst linux-libc-dev [5.15.0-142.152] (5.15.0-204.214 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libatomic1 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libubsan1 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libquadmath0 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libobjc4 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst liblsan0 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libitm1 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgomp1 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgfortran5 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gcc-12-base [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [libcc1-0:amd64 libstdc++6:amd64 libgcc-s1:amd64 ]
+Conf gcc-12-base (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [libcc1-0:amd64 libstdc++6:amd64 libgcc-s1:amd64 ]
+Inst libgcc-s1 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [libcc1-0:amd64 libstdc++6:amd64 ]
+Conf libgcc-s1 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [libcc1-0:amd64 libstdc++6:amd64 ]
+Inst libcc1-0 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [libstdc++6:amd64 ]
+Inst libstdc++6 [12.3.0-1ubuntu1~22.04] (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Conf libstdc++6 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libc6 [2.35-0ubuntu3.10] (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libc6 (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst bzip2 [1.0.8-5build1] (1.0.8-5ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libbz2-1.0 [1.0.8-5build1] (1.0.8-5ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libbz2-1.0 (1.0.8-5ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libgcrypt20 [1.9.4-3ubuntu3] (1.9.4-3ubuntu3.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgcrypt20 (1.9.4-3ubuntu3.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst liblzma5 [5.2.5-2ubuntu1] (5.2.5-2ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf liblzma5 (5.2.5-2ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst xserver-common [2:21.1.4-2ubuntu1.7~22.04.15] (2:21.1.4-2ubuntu1.7~22.04.16 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst xserver-xorg-legacy [2:21.1.4-2ubuntu1.7~22.04.15] (2:21.1.4-2ubuntu1.7~22.04.16 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libsystemd0 [249.11-0ubuntu3.16] (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [systemd:amd64 ]
+Conf libsystemd0 (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [systemd:amd64 ]
+Inst xserver-xorg-core [2:21.1.4-2ubuntu1.7~22.04.15] (2:21.1.4-2ubuntu1.7~22.04.16 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [systemd:amd64 ]
+Inst systemd-timesyncd [249.11-0ubuntu3.16] (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [systemd:amd64 ]
+Inst libnss-systemd [249.11-0ubuntu3.16] (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [systemd:amd64 ]
+Inst systemd-sysv [249.11-0ubuntu3.16] (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [systemd:amd64 ]
+Inst libpam-systemd [249.11-0ubuntu3.16] (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [systemd:amd64 ]
+Inst systemd [249.11-0ubuntu3.16] (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst bluez [5.64-0ubuntu1.4] (5.64-0ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst udev [249.11-0ubuntu3.4] (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libudev1 [249.11-0ubuntu3.4] (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libudev1 (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libglib2.0-data [2.72.4-0ubuntu2.5] (2.72.4-0ubuntu2.11 Ubuntu:22.04/jammy-updates [all])
+Inst libglib2.0-bin [2.72.4-0ubuntu2.5] (2.72.4-0ubuntu2.11 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libblkid1 [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Conf libblkid1 (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libmount1 [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Conf libmount1 (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libglib2.0-0 [2.72.4-0ubuntu2.5] (2.72.4-0ubuntu2.11 Ubuntu:22.04/jammy-updates [amd64])
+Inst libssl3 [3.0.2-0ubuntu1.19] (3.0.2-0ubuntu1.30 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libssl3 (3.0.2-0ubuntu1.30 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst kmod [29-1ubuntu1] (29-1ubuntu1.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libkmod2 [29-1ubuntu1] (29-1ubuntu1.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libcap2 [1:2.44-1ubuntu0.22.04.2] (1:2.44-1ubuntu0.22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcap2 (1:2.44-1ubuntu0.22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst util-linux [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf util-linux (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libaudit-common [1:3.0.7-1build1] (1:3.0.7-1ubuntu0.1 Ubuntu:22.04/jammy-updates [all])
+Conf libaudit-common (1:3.0.7-1ubuntu0.1 Ubuntu:22.04/jammy-updates [all])
+Inst libaudit1 [1:3.0.7-1build1] (1:3.0.7-1ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf libaudit1 (1:3.0.7-1ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64])
+Inst libexpat1-dev [2.4.7-1ubuntu0.6] (2.4.7-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libexpat1 [2.4.7-1ubuntu0.6] (2.4.7-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libx11-data [2:1.7.5-1ubuntu0.3] (2:1.7.5-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libx11-6 [2:1.7.5-1ubuntu0.3] (2:1.7.5-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [libx11-xcb1:amd64 ]
+Inst libx11-xcb1 [2:1.7.5-1ubuntu0.3] (2:1.7.5-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libncurses6 [6.3-2ubuntu0.1] (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libncursesw6 [6.3-2ubuntu0.1] (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libtinfo6 [6.3-2ubuntu0.1] (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libtinfo6 (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libxml2 [2.9.13+dfsg-1ubuntu0.7] (2.9.13+dfsg-1ubuntu0.14 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libllvm15 (1:15.0.7-0ubuntu0.22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libgl1-amber-dri [21.3.7-0ubuntu1] (21.3.9-0ubuntu1~22.04.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgl1-mesa-dri [22.0.5-0ubuntu0.1] (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libglx-mesa0 [22.0.5-0ubuntu0.1] (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libegl-mesa0 [22.0.5-0ubuntu0.1] (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libglapi-mesa [22.0.5-0ubuntu0.1] (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgbm1 [22.0.5-0ubuntu0.1] (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libbrotli1 [1.0.9-2build6] (1.0.9-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libpng16-16 [1.6.37-3build5] (1.6.37-3ubuntu0.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libfreetype6 [2.11.1+dfsg-1ubuntu0.3] (2.11.1+dfsg-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libxfont2 [1:2.0.5-1build1] (1:2.0.5-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libpam0g [1.4.0-11ubuntu2.6] (1.4.0-11ubuntu2.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpam0g (1.4.0-11ubuntu2.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libpam-modules-bin [1.4.0-11ubuntu2.6] (1.4.0-11ubuntu2.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [libpam-modules:amd64 on libpam-modules-bin:amd64] [libpam-modules:amd64 ]
+Conf libpam-modules-bin (1.4.0-11ubuntu2.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [libpam-modules:amd64 ]
+Inst libpam-modules [1.4.0-11ubuntu2.6] (1.4.0-11ubuntu2.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpam-modules (1.4.0-11ubuntu2.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libpam-runtime [1.4.0-11ubuntu2.6] (1.4.0-11ubuntu2.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libpam-runtime (1.4.0-11ubuntu2.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libapparmor1 [3.0.4-2ubuntu2.4] (3.0.4-2ubuntu2.5 Ubuntu:22.04/jammy-updates [amd64])
+Inst libtasn1-6 [4.18.0-4ubuntu0.1] (4.18.0-4ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libtasn1-6 (4.18.0-4ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst p11-kit-modules [0.24.0-6build1] (0.24.0-6ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libp11-kit0 [0.24.0-6build1] (0.24.0-6ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libp11-kit0 (0.24.0-6ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libgnutls30 [3.7.3-4ubuntu1.6] (3.7.3-4ubuntu1.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgnutls30 (3.7.3-4ubuntu1.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst mount [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libapt-pkg6.0 [2.4.14] (2.4.15ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libapt-pkg6.0 (2.4.15ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst tar [1.34+dfsg-1ubuntu0.1.22.04.2] (1.34+dfsg-1ubuntu0.1.22.04.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf tar (1.34+dfsg-1ubuntu0.1.22.04.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst dpkg [1.21.1ubuntu2.3] (1.21.1ubuntu2.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf dpkg (1.21.1ubuntu2.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gzip [1.10-4ubuntu4.1] (1.10-4ubuntu4.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gzip (1.10-4ubuntu4.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst ncurses-bin [6.3-2ubuntu0.1] (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ncurses-bin (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libperl5.34 [5.34.0-3ubuntu1.4] (5.34.0-3ubuntu1.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [perl:amd64 ]
+Inst perl [5.34.0-3ubuntu1.4] (5.34.0-3ubuntu1.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst perl-base [5.34.0-3ubuntu1.4] (5.34.0-3ubuntu1.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Conf perl-base (5.34.0-3ubuntu1.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst perl-modules-5.34 [5.34.0-3ubuntu1.4] (5.34.0-3ubuntu1.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst sed [4.8-1ubuntu2] (4.8-1ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf sed (4.8-1ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libc-bin [2.35-0ubuntu3.10] (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libc-bin (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst ncurses-base [6.3-2ubuntu0.1] (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf ncurses-base (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst apt [2.4.14] (2.4.15ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [apt-utils:amd64 ]
+Conf apt (2.4.15ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [apt-utils:amd64 ]
+Inst apt-utils [2.4.14] (2.4.15ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gpg-wks-client [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [gnupg:amd64 ]
+Inst dirmngr [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [gnupg:amd64 ]
+Inst gnupg-utils [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [gnupg:amd64 ]
+Inst gpg-wks-server [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [gnupg:amd64 ]
+Inst gpg-agent [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [gnupg:amd64 ]
+Inst gpg [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [gnupg:amd64 ]
+Inst gpgconf [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [gnupg:amd64 gpgsm:amd64 ]
+Inst gnupg-l10n [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) [gnupg:amd64 gpgsm:amd64 ]
+Inst gnupg [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) [gpgsm:amd64 ]
+Inst gpgsm [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libsqlite3-0 [3.37.2-2ubuntu0.4] (3.37.2-2ubuntu0.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst ldap-utils [2.5.19+dfsg-0ubuntu0.22.04.1] (2.5.20+dfsg-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libldap-2.5-0 [2.5.19+dfsg-0ubuntu0.22.04.1] (2.5.20+dfsg-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gpgv [2.2.27-3ubuntu2.3] (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gpgv (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst python3.10-dev [3.10.12-1~22.04.10] (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libpython3.10-dev [3.10.12-1~22.04.10] (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libpython3.10 [3.10.12-1~22.04.10] (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst python3.10 [3.10.12-1~22.04.10] (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libpython3.10-stdlib [3.10.12-1~22.04.10] (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst python3.10-minimal [3.10.12-1~22.04.10] (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libpython3.10-minimal [3.10.12-1~22.04.10] (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libuuid1 [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libuuid1 (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst ntfs-3g [1:2021.8.22-3ubuntu1.2] (1:2021.8.22-3ubuntu1.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libntfs-3g89 [1:2021.8.22-3ubuntu1.2] (1:2021.8.22-3ubuntu1.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst rsync [3.2.7-0ubuntu0.22.04.4] (3.2.7-0ubuntu0.22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libsmartcols1 [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsmartcols1 (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst uuid-runtime [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libavahi-glib1 [0.8-5ubuntu5.2] (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst avahi-utils [0.8-5ubuntu5.2] (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst avahi-daemon [0.8-5ubuntu5.2] (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libavahi-core7 [0.8-5ubuntu5.2] (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libavahi-client3 [0.8-5ubuntu5.2] (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libavahi-common3 [0.8-5ubuntu5.2] (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libavahi-common-data [0.8-5ubuntu5.2] (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libk5crypto3 [1.19.2-2ubuntu0.7] (1.19.2-2ubuntu0.10 Ubuntu:22.04/jammy-updates [amd64])
+Conf libk5crypto3 (1.19.2-2ubuntu0.10 Ubuntu:22.04/jammy-updates [amd64])
+Inst libkrb5support0 [1.19.2-2ubuntu0.7] (1.19.2-2ubuntu0.10 Ubuntu:22.04/jammy-updates [amd64]) [libkrb5-3:amd64 ]
+Conf libkrb5support0 (1.19.2-2ubuntu0.10 Ubuntu:22.04/jammy-updates [amd64]) [libkrb5-3:amd64 ]
+Inst libkrb5-3 [1.19.2-2ubuntu0.7] (1.19.2-2ubuntu0.10 Ubuntu:22.04/jammy-updates [amd64]) [libgssapi-krb5-2:amd64 ]
+Conf libkrb5-3 (1.19.2-2ubuntu0.10 Ubuntu:22.04/jammy-updates [amd64]) [libgssapi-krb5-2:amd64 ]
+Inst libgssapi-krb5-2 [1.19.2-2ubuntu0.7] (1.19.2-2ubuntu0.10 Ubuntu:22.04/jammy-updates [amd64])
+Conf libgssapi-krb5-2 (1.19.2-2ubuntu0.10 Ubuntu:22.04/jammy-updates [amd64])
+Inst bind9-dnsutils [1:9.18.30-0ubuntu0.22.04.2] (1:9.18.39-0ubuntu0.22.04.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libnghttp2-14 [1.43.0-1ubuntu0.2] (1.43.0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst bind9-host [1:9.18.30-0ubuntu0.22.04.2] (1:9.18.39-0ubuntu0.22.04.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst bind9-libs [1:9.18.30-0ubuntu0.22.04.2] (1:9.18.39-0ubuntu0.22.04.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libcupsimage2 [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cups-ipp-utils [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libpoppler-cpp0v5 [22.02.0-2ubuntu0.8] (22.02.0-2ubuntu0.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libcairo-script-interpreter2 [1.16.0-5ubuntu2] (1.16.0-5ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libcairo-gobject2 [1.16.0-5ubuntu2] (1.16.0-5ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libcairo2 [1.16.0-5ubuntu2] (1.16.0-5ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libpoppler-glib8 [22.02.0-2ubuntu0.8] (22.02.0-2ubuntu0.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst liblcms2-2 [2.12~rc1-2build2] (2.12~rc1-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libnss3 [2:3.98-0ubuntu0.22.04.2] (2:3.98-0ubuntu0.22.04.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libopenjp2-7 [2.4.0-6ubuntu0.3] (2.4.0-6ubuntu0.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libtiff5 [4.3.0-6ubuntu0.10] (4.3.0-6ubuntu0.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst poppler-utils [22.02.0-2ubuntu0.8] (22.02.0-2ubuntu0.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libpoppler118 [22.02.0-2ubuntu0.8] (22.02.0-2ubuntu0.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libcupsfilters1 [1.28.15-0ubuntu1.4] (1.28.15-0ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libqpdf28 [10.6.3-1] (10.6.3-1ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cups-filters-core-drivers [1.28.15-0ubuntu1.4] (1.28.15-0ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cups-core-drivers [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cups-common [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) []
+Inst cups-bsd [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cups-client [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst ghostscript-x [9.55.0~dfsg1-0ubuntu5.11] (9.55.0~dfsg1-0ubuntu5.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst ghostscript [9.55.0~dfsg1-0ubuntu5.11] (9.55.0~dfsg1-0ubuntu5.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgs9 [9.55.0~dfsg1-0ubuntu5.11] (9.55.0~dfsg1-0ubuntu5.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgs9-common [9.55.0~dfsg1-0ubuntu5.11] (9.55.0~dfsg1-0ubuntu5.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) []
+Inst libidn12 [1.38-4ubuntu1] (1.38-4ubuntu1.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libjbig2dec0 [0.19-3build2] (0.19-3ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libfontembed1 [1.28.15-0ubuntu1.4] (1.28.15-0ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cups-browsed [1.28.15-0ubuntu1.4] (1.28.15-0ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cups-filters [1.28.15-0ubuntu1.4] (1.28.15-0ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cups-ppdc [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cups-server-common [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) []
+Inst cups-daemon [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cups [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libcups2 [2.4.1op1-1ubuntu4.11] (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst python3-samba [2:4.15.13+dfsg-0ubuntu1.6] (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst samba-common-bin [2:4.15.13+dfsg-0ubuntu1.6] (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst smbclient [2:4.15.13+dfsg-0ubuntu1.6] (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst samba-common [2:4.15.13+dfsg-0ubuntu1.6] (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) []
+Inst libarchive13 [3.6.0-1ubuntu1.5] (3.6.0-1ubuntu1.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst samba-dsdb-modules [2:4.15.13+dfsg-0ubuntu1.6] (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libsmbclient [2:4.15.13+dfsg-0ubuntu1.6] (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libwbclient0 [2:4.15.13+dfsg-0ubuntu1.6] (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [samba-libs:amd64 ]
+Inst samba-libs [2:4.15.13+dfsg-0ubuntu1.6] (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libatopology2 [1.2.6.1-1ubuntu1] (1.2.6.1-1ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libasound2 [1.2.6.1-1ubuntu1] (1.2.6.1-1ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libasound2-data [1.2.6.1-1ubuntu1] (1.2.6.1-1ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst spice-vdagent [0.22.1-1] (0.22.1-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst ssh [1:8.9p1-3ubuntu0.13] (1:8.9p1-3ubuntu0.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst python-apt-common [2.4.0ubuntu4] (2.4.0ubuntu4.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst distro-info-data [0.52ubuntu0.9] (2026.10.12-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst python3-apt [2.4.0ubuntu4] (2.4.0ubuntu4.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst ubuntu-drivers-common [1:0.9.6.2~0.22.04.8] (1:0.9.6.2~0.22.04.11 Ubuntu:22.04/jammy-updates [amd64])
+Inst zfs-initramfs [2.1.5-1ubuntu6~22.04.5] (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst zfsutils-linux [2.1.5-1ubuntu6~22.04.5] (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libnvpair3linux [2.1.5-1ubuntu6~22.04.5] (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libuutil3linux [2.1.5-1ubuntu6~22.04.5] (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libzfs4linux [2.1.5-1ubuntu6~22.04.5] (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libzpool5linux [2.1.5-1ubuntu6~22.04.5] (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst zfs-zed [2.1.5-1ubuntu6~22.04.5] (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libattr1 [1:2.5.1-1build1] (1:2.5.1-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libattr1 (1:2.5.1-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libpcre2-8-0 [10.39-3ubuntu0.1] (10.39-3ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpcre2-8-0 (10.39-3ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst openssl [3.0.2-0ubuntu1.19] (3.0.2-0ubuntu1.30 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst ca-certificates [20240203~22.04.1] (20260816ubuntu0.22.04.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst distro-info [1.1ubuntu0.2] (1.1ubuntu0.3 Ubuntu:22.04/jammy-updates [amd64])
+Inst eject [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libpam-cap [1:2.44-1ubuntu0.22.04.2] (1:2.44-1ubuntu0.22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libcap2-bin [1:2.44-1ubuntu0.22.04.2] (1:2.44-1ubuntu0.22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst iproute2 [5.15.0-1ubuntu2] (5.15.0-1ubuntu2.2 Ubuntu:22.04/jammy-updates [amd64])
+Inst iputils-ping [3:20211215-1] (3:20211215-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst netplan.io [0.106.1-7ubuntu0.22.04.4] (0.107.1-3ubuntu0.22.04.5 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst netplan-generator (0.107.1-3ubuntu0.22.04.5 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst python3-netplan (0.107.1-3ubuntu0.22.04.5 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libnetplan0 [0.106.1-7ubuntu0.22.04.4] (0.107.1-3ubuntu0.22.04.5 Ubuntu:22.04/jammy-updates [amd64])
+Inst locales [2.35-0ubuntu3.10] (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst rsyslog [8.2112.0-2ubuntu2.2] (8.2112.0-2ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst sudo [1.9.9-1ubuntu2.4] (1.9.9-1ubuntu2.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst tzdata [2025b-0ubuntu0.22.04.1] (2026e-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst ubuntu-advantage-tools [27.13.6~22.04.1] (38ubuntu0~22.04 Ubuntu:22.04/jammy-updates [all]) []
+Inst ubuntu-pro-client (38ubuntu0~22.04 Ubuntu:22.04/jammy-updates [amd64])
+Inst xxd [2:8.2.3995-1ubuntu2.24] (2:8.2.3995-1ubuntu2.36 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst vim-tiny [2:8.2.3995-1ubuntu2.24] (2:8.2.3995-1ubuntu2.36 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst vim-common [2:8.2.3995-1ubuntu2.24] (2:8.2.3995-1ubuntu2.36 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst ubuntu-minimal [1.481.4] (1.481.5 Ubuntu:22.04/jammy-updates [amd64])
+Inst ubuntu-pro-client-l10n (38ubuntu0~22.04 Ubuntu:22.04/jammy-updates [amd64])
+Inst apparmor [3.0.4-2ubuntu2.4] (3.0.4-2ubuntu2.5 Ubuntu:22.04/jammy-updates [amd64])
+Inst bsdextrautils [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst cpio [2.13+dfsg-7ubuntu0.1] (2.13+dfsg-7ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst iputils-tracepath [3:20211215-1] (3:20211215-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst nftables [1.0.2-1ubuntu3] (1.0.2-1ubuntu3.1 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libnftables1 [1.0.2-1ubuntu3] (1.0.2-1ubuntu3.1 Ubuntu:22.04/jammy-updates [amd64])
+Inst libpcap0.8 [1.10.1-4ubuntu1.22.04.1] (1.10.1-4ubuntu1.22.04.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst lshw [02.19.git.2021.06.19.996aaad9c7-2build1] (02.19.git.2021.06.19.996aaad9c7-2ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64])
+Inst nano [6.2-1ubuntu0.1] (6.2-1ubuntu0.3 Ubuntu:22.04/jammy-updates [amd64])
+Inst powermgmt-base [1.36] (1.36ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [all])
+Inst python3-distro-info [1.1ubuntu0.2] (1.1ubuntu0.3 Ubuntu:22.04/jammy-updates [all])
+Inst python3-distupgrade [1:22.04.20] (1:22.04.21 Ubuntu:22.04/jammy-updates [all])
+Inst wget [1.21.2-2ubuntu1.1] (1.21.2-2ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst xz-utils [5.2.5-2ubuntu1] (5.2.5-2ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst ubuntu-standard [1.481.4] (1.481.5 Ubuntu:22.04/jammy-updates [amd64])
+Inst accountsservice [22.07.5-2ubuntu1.5] (22.07.5-2ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libaccountsservice0 [22.07.5-2ubuntu1.5] (22.07.5-2ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst pkexec [0.105-33] (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [policykit-1:amd64 ]
+Inst polkitd [0.105-33] (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [policykit-1:amd64 ]
+Inst policykit-1 [0.105-33] (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gir1.2-polkit-1.0 [0.105-33] (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libpolkit-agent-1-0 [0.105-33] (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libpolkit-gobject-1-0 [0.105-33] (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst ambiant-mate-icon-themes (22.04.2-3 Ambiant-MATE Themes:22.04/jammy [all])
+Inst libgdk-pixbuf2.0-common [2.42.8+dfsg-1ubuntu0.3] (2.42.8+dfsg-1ubuntu0.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libgdk-pixbuf-2.0-0 [2.42.8+dfsg-1ubuntu0.3] (2.42.8+dfsg-1ubuntu0.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gtk2-engines (1:2.20.2-5build2 Ubuntu:22.04/jammy [amd64])
+Inst mate-themes (3.22.23-1 Ubuntu:22.04/jammy [all])
+Inst ambiant-mate-gtk-themes [22.04.1] (22.04.2-3 Ambiant-MATE Themes:22.04/jammy [all])
+Inst avahi-autoipd [0.8-5ubuntu5.2] (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libctf-nobfd0 [2.38-4ubuntu2.8] (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libctf0 [2.38-4ubuntu2.8] (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst binutils-x86-64-linux-gnu [2.38-4ubuntu2.8] (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [binutils:amd64 ]
+Inst libbinutils [2.38-4ubuntu2.8] (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [binutils:amd64 ]
+Inst binutils [2.38-4ubuntu2.8] (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst binutils-common [2.38-4ubuntu2.8] (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst bluez-cups [5.64-0ubuntu1.4] (5.64-0ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst bluez-obexd [5.64-0ubuntu1.4] (5.64-0ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst bubblewrap [0.6.1-1ubuntu0.1] (0.6.1-1ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libcaca0 [0.99.beta19-2.2ubuntu4] (0.99.beta19-2.2ubuntu4.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst caca-utils [0.99.beta19-2.2ubuntu4] (0.99.beta19-2.2ubuntu4.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst cifs-utils [2:6.14-1ubuntu0.3] (2:6.14-1ubuntu0.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst coco-patcher [0.1.9.1] (0.2.5.1 Coco-Patcher-Jammy:22.04/jammy [all])
+Inst g++-11 [11.4.0-1ubuntu1~22.04] (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libstdc++-11-dev [11.4.0-1ubuntu1~22.04] (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libasan6 [11.4.0-1ubuntu1~22.04] (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gcc-11 [11.4.0-1ubuntu1~22.04] (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgcc-11-dev [11.4.0-1ubuntu1~22.04] (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libtsan0 [11.4.0-1ubuntu1~22.04] (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst cpp-11 [11.4.0-1ubuntu1~22.04] (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gcc-11-base [11.4.0-1ubuntu1~22.04] (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst dconf-service [0.40.0-3] (0.40.0-3ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst dconf-gsettings-backend [0.40.0-3] (0.40.0-3ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst dconf-cli [0.40.0-3] (0.40.0-3ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libdconf1 [0.40.0-3] (0.40.0-3ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64])
+Inst dnsmasq-base [2.90-0ubuntu0.22.04.1] (2.91-0ubuntu0.22.04.2 Ubuntu:22.04/jammy-updates [amd64])
+Inst dpkg-dev [1.21.1ubuntu2.3] (1.21.1ubuntu2.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) []
+Inst libdpkg-perl [1.21.1ubuntu2.3] (1.21.1ubuntu2.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst evolution-data-server [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libcamel-1.2-63 [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gir1.2-soup-2.4 [2.74.2-3ubuntu0.5] (2.74.2-3ubuntu0.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libsoup-gnome2.4-1 [2.74.2-3ubuntu0.5] (2.74.2-3ubuntu0.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libsoup2.4-common [2.74.2-3ubuntu0.5] (2.74.2-3ubuntu0.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) []
+Inst libsoup2.4-1 [2.74.2-3ubuntu0.5] (2.74.2-3ubuntu0.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gir1.2-webkit2-4.0 [2.48.3-0ubuntu0.22.04.1] (2.50.4-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gir1.2-javascriptcoregtk-4.0 [2.48.3-0ubuntu0.22.04.1] (2.50.4-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libwebkit2gtk-4.0-37 [2.48.3-0ubuntu0.22.04.1] (2.50.4-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libjavascriptcoregtk-4.0-18 [2.48.3-0ubuntu0.22.04.1] (2.50.4-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgstreamer1.0-0 [1.20.3-0ubuntu1.1] (1.20.3-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgstreamer-plugins-base1.0-0 [1.20.1-1ubuntu0.4] (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gstreamer1.0-plugins-base [1.20.1-1ubuntu0.4] (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gstreamer1.0-plugins-good [1.20.3-0ubuntu1.3] (1.20.3-0ubuntu1.11 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgstreamer-plugins-good1.0-0 [1.20.3-0ubuntu1.3] (1.20.3-0ubuntu1.11 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libvpx7 [1.11.0-2ubuntu2.4] (1.11.0-2ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst xdg-dbus-proxy [0.1.3-1] (0.1.3-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libgstreamer-gl1.0-0 [1.20.1-1ubuntu0.4] (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libxslt1.1 [1.1.34-4ubuntu0.22.04.4] (1.1.34-4ubuntu0.22.04.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst evolution-data-server-common [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) []
+Inst libedataserverui-1.2-3 [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libebook-contacts-1.2-3 [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libedata-book-1.2-26 [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libebook-1.2-20 [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libedata-cal-2.0-1 [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libecal-2.0-1 [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libebackend-1.2-10 [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libedataserver-1.2-26 [3.44.4-0ubuntu1.1] (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst evolution-plugin-bogofilter [3.44.4-0ubuntu2] (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libevolution [3.44.4-0ubuntu2] (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst evolution-plugin-pstimport [3.44.4-0ubuntu2] (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst evolution-plugins [3.44.4-0ubuntu2] (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst evolution [3.44.4-0ubuntu2] (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst evolution-common [3.44.4-0ubuntu2] (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libfdisk1 [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst fdisk [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst firefox [140.0.4+build1-0ubuntu0.22.04.1~mt1] (160.0.1+build1-0ubuntu0.22.04.1~mt1 Firefox ESR and Thunderbird stable builds:22.04/jammy [amd64])
+Inst fonts-opensymbol [2:102.12+LibO7.3.7-0ubuntu0.22.04.10] (2:102.12+LibO7.3.7-0ubuntu0.22.04.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libssh-4 [0.9.6-2ubuntu0.22.04.3] (0.9.6-2ubuntu0.22.04.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libcurl3-gnutls [7.81.0-1ubuntu1.20] (7.81.0-1ubuntu1.30 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libftdi1-2 (1.5-5build3 Ubuntu:22.04/jammy [amd64])
+Inst libflashrom1 (1.2-5build1 Ubuntu:22.04/jammy [amd64])
+Inst libjcat1 [0.1.9-1] (0.2.3-1~ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64])
+Inst libfwupd3 (2.0.20-1ubuntu2~22.04.2 Ubuntu:22.04/jammy-updates [amd64])
+Inst libxmlb2 [0.3.6-2build1] (0.3.24-1~ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64])
+Inst fwupd [1.7.9-1~22.04.3] (2.0.20-1ubuntu2~22.04.2 Ubuntu:22.04/jammy-updates [amd64])
+Inst gir1.2-gdkpixbuf-2.0 [2.42.8+dfsg-1ubuntu0.3] (2.42.8+dfsg-1ubuntu0.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gir1.2-gstreamer-1.0 [1.20.3-0ubuntu1.1] (1.20.3-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gir1.2-gst-plugins-base-1.0 [1.20.1-1ubuntu0.4] (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libbluetooth3 [5.64-0ubuntu1.4] (5.64-0ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst network-manager [1.36.6-0ubuntu2.1] (1.36.6-0ubuntu2.5 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libnm0 [1.36.6-0ubuntu2.1] (1.36.6-0ubuntu2.5 Ubuntu:22.04/jammy-updates [amd64])
+Inst gir1.2-nm-1.0 [1.36.6-0ubuntu2.1] (1.36.6-0ubuntu2.5 Ubuntu:22.04/jammy-updates [amd64])
+Inst libpackagekit-glib2-18 [1.2.5-2ubuntu3] (1.2.5-2ubuntu3.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gir1.2-packagekitglib-1.0 [1.2.5-2ubuntu3] (1.2.5-2ubuntu3.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libudisks2-0 [2.9.4-1ubuntu2.2] (2.9.4-1ubuntu2.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gir1.2-udisks-2.0 [2.9.4-1ubuntu2.2] (2.9.4-1ubuntu2.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst git-man [1:2.34.1-1ubuntu1.12] (1:2.34.1-1ubuntu1.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst git [1:2.34.1-1ubuntu1.12] (1:2.34.1-1ubuntu1.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst grub-customizer [5.2.5-0ubuntu1~ppa1j] (5.2.8-0ubuntu1~ppa1j Launchpad PPA for Grub Customizer:22.04/jammy [amd64])
+Inst gstreamer1.0-alsa [1.20.1-1ubuntu0.4] (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gstreamer1.0-gl [1.20.1-1ubuntu0.4] (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gstreamer1.0-pulseaudio [1.20.3-0ubuntu1.3] (1.20.3-0ubuntu1.11 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gstreamer1.0-x [1.20.1-1ubuntu0.4] (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst udisks2 [2.9.4-1ubuntu2.2] (2.9.4-1ubuntu2.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst gvfs-backends [1.48.2-0ubuntu1] (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gvfs-fuse [1.48.2-0ubuntu1] (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gvfs [1.48.2-0ubuntu1] (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gvfs-daemons [1.48.2-0ubuntu1] (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gvfs-libs [1.48.2-0ubuntu1] (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst gvfs-common [1.48.2-0ubuntu1] (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libcurl4 [7.81.0-1ubuntu1.20] (7.81.0-1ubuntu1.30 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libexif12 [0.6.24-1build1] (0.6.24-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libgphoto2-port12 [2.5.27-1build2] (2.5.27-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libgphoto2-6 [2.5.27-1build2] (2.5.27-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libnfs13 [4.0.0-1build2] (4.0.0-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst printer-driver-postscript-hp [3.21.12+dfsg0-1] (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libsnmp-base [5.9.1+dfsg-1ubuntu2.8] (5.9.1+dfsg-1ubuntu2.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libsnmp40 [5.9.1+dfsg-1ubuntu2.8] (5.9.1+dfsg-1ubuntu2.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libsane-hpaio [3.21.12+dfsg0-1] (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [hplip:amd64 ]
+Inst hplip [3.21.12+dfsg0-1] (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libhpmud0 [3.21.12+dfsg0-1] (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst hplip-data [3.21.12+dfsg0-1] (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) []
+Inst printer-driver-hpcups [3.21.12+dfsg0-1] (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst python3-pil [9.0.1-1ubuntu0.3] (9.0.1-1ubuntu0.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libonig5 (6.9.7.1-2build1 Ubuntu:22.04/jammy [amd64])
+Inst libjq1 (1.6-2.1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst jq (1.6-2.1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst klibc-utils [2.0.10-4ubuntu0.1] (2.0.10-4ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libklibc [2.0.10-4ubuntu0.1] (2.0.10-4ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libabsl20210324 [0~20210324.2-2ubuntu0.2] (0~20210324.2-2ubuntu0.3 Ubuntu:22.04/jammy-updates [amd64])
+Inst libcpanel-json-xs-perl [4.27-1ubuntu0.1] (4.27-1ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libdistro-info-perl (1.1ubuntu0.3 Ubuntu:22.04/jammy-updates [all])
+Inst libdjvulibre-text [3.5.28-2build2] (3.5.28-2ubuntu0.22.04.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libdjvulibre21 [3.5.28-2build2] (3.5.28-2ubuntu0.22.04.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libevent-2.1-7 [2.1.12-stable-1build3] (2.1.12-stable-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libexiv2-27 [0.27.5-3ubuntu1] (0.27.5-3ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libfile-find-rule-perl [0.34-1] (0.34-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libgdk-pixbuf2.0-bin [2.42.8+dfsg-1ubuntu0.3] (2.42.8+dfsg-1ubuntu0.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libgif7 [5.1.9-2ubuntu0.1] (5.1.9-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libgphoto2-l10n [2.5.27-1build2] (2.5.27-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libgraphite2-3 [1.3.14-1build2] (1.3.14-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libhtml-parser-perl [3.76-1build2] (3.76-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libhttp-date-perl [6.05-1] (6.05-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libhttp-daemon-perl [6.13-1ubuntu0.1] (6.13-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libinput-bin [1.20.0-1ubuntu0.3] (1.20.0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libinput10 [1.20.0-1ubuntu0.3] (1.20.0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libkpathsea6 [2021.20210626.59705-1ubuntu0.2] (2021.20210626.59705-1ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst liblcms2-utils [2.12~rc1-2build2] (2.12~rc1-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libldap-common [2.5.19+dfsg-0ubuntu0.22.04.1] (2.5.20+dfsg-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [all])
+Inst libmalcontent-0-0 [0.10.4-1ubuntu0.22.04] (0.10.4-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64])
+Inst libmspack0 [0.10.1-2build2] (0.10.1-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libpcre2-16-0 [10.39-3ubuntu0.1] (10.39-3ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libpcre2-32-0 [10.39-3ubuntu0.1] (10.39-3ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libpipewire-0.3-modules [0.3.48-1ubuntu3] (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [pipewire:amd64 pipewire-bin:amd64 ]
+Inst libpipewire-0.3-0 [0.3.48-1ubuntu3] (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [pipewire:amd64 pipewire-bin:amd64 ]
+Inst libspa-0.2-modules [0.3.48-1ubuntu3] (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [pipewire:amd64 pipewire-bin:amd64 ]
+Inst pipewire [0.3.48-1ubuntu3] (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) [pipewire-bin:amd64 ]
+Inst pipewire-bin [0.3.48-1ubuntu3] (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libpipewire-0.3-common [0.3.48-1ubuntu3] (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libprotobuf-lite23 [3.12.4-1ubuntu7.22.04.2] (3.12.4-1ubuntu7.22.04.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libprotobuf23 [3.12.4-1ubuntu7.22.04.2] (3.12.4-1ubuntu7.22.04.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst librabbitmq4 [0.10.0-1ubuntu2] (0.10.0-1ubuntu2.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libraw20 [0.20.2-2ubuntu2.22.04.2] (0.20.2-2ubuntu2.22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libruby3.0 [3.0.2-7ubuntu2.10] (3.0.2-7ubuntu2.14 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libsodium23 [1.0.18-1build2] (1.0.18-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libssh-gcrypt-4 [0.9.6-2ubuntu0.22.04.3] (0.9.6-2ubuntu0.22.04.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libssh2-1 [1.10.0-3] (1.10.0-3ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libsynctex2 [2021.20210626.59705-1ubuntu0.2] (2021.20210626.59705-1ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libvncclient1 [0.9.13+dfsg-3build2] (0.9.13+dfsg-3ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libwww-perl [6.61-1] (6.61-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libxatracker2 [22.0.5-0ubuntu0.1] (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libxml-parser-perl [2.46-3build1] (2.46-3ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libxpm4 [1:3.5.12-1ubuntu0.22.04.2] (1:3.5.12-1ubuntu0.22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libxtst6 [2:1.2.3-1build4] (2:1.2.3-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libyaml-libyaml-perl [0.83+ds-1build1] (0.83+ds-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst yelp [42.1-1ubuntu0.1] (42.1-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libyelp0 [42.1-1ubuntu0.1] (42.1-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst lintian [2.114.0ubuntu1.6] (2.114.0ubuntu1.9 Ubuntu:22.04/jammy-updates [all])
+Inst linux-firmware [20220329.git681281e4-0ubuntu3.37] (20220329.git681281e4-0ubuntu3.42 Ubuntu:22.04/jammy-updates [all])
+Inst linux-modules-6.8.0-149-generic (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst linux-image-6.8.0-149-generic (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst wireless-regdb [2024.10.07-0ubuntu1~22.04.1] (2026.05.30-0ubuntu1~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst linux-modules-extra-6.8.0-149-generic (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst intel-microcode [3.20250512.0ubuntu0.22.04.1] (3.20260210.0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst linux-generic-hwe-22.04 [6.8.0-60.63~22.04.1] (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst linux-image-generic-hwe-22.04 [6.8.0-60.63~22.04.1] (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst linux-hwe-6.8-headers-6.8.0-149 (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) []
+Inst linux-headers-6.8.0-149-generic (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst linux-headers-generic-hwe-22.04 [6.8.0-60.63~22.04.1] (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst linux-tools-common [5.15.0-142.152] (5.15.0-204.214 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst linux-hwe-6.8-tools-6.8.0-149 (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst linux-tools-6.8.0-149-generic (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst mailcap [3.70+nmu1ubuntu1] (3.70+nmu1ubuntu1.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst mesa-va-drivers [22.0.5-0ubuntu0.1] (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst mesa-vdpau-drivers [22.0.5-0ubuntu0.1] (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst mesa-vulkan-drivers [22.0.5-0ubuntu0.1] (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst ncurses-term [6.3-2ubuntu0.1] (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst network-manager-openvpn-gnome [1.8.18-1] (1.8.18-1ubuntu0.2 Ubuntu:22.04/jammy-updates [amd64]) []
+Inst openvpn [2.5.11-0ubuntu0.22.04.1] (2.5.11-0ubuntu0.22.04.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst network-manager-openvpn [1.8.18-1] (1.8.18-1ubuntu0.2 Ubuntu:22.04/jammy-updates [amd64])
+Inst packagekit-tools [1.2.5-2ubuntu3] (1.2.5-2ubuntu3.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst packagekit [1.2.5-2ubuntu3] (1.2.5-2ubuntu3.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst python3-httplib2 [0.20.2-2] (0.20.2-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst python3-problem-report [2.20.11-0ubuntu82.8] (2.20.11-0ubuntu82.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst python3-apport [2.20.11-0ubuntu82.8] (2.20.11-0ubuntu82.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst python3-cryptography [3.4.8-1ubuntu2.2] (3.4.8-1ubuntu2.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst python3-jwt [2.3.0-1ubuntu0.2] (2.3.0-1ubuntu0.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst python3-pip [22.0.2+dfsg-1ubuntu0.6] (22.0.2+dfsg-1ubuntu0.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst python3-urllib3 [1.26.5-1~exp1ubuntu0.3] (1.26.5-1~exp1ubuntu0.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst rfkill [2.37.2-4ubuntu3.4] (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst ruby-rubygems [3.3.5-2] (3.3.5-2ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst ruby-webrick [1.7.0-3ubuntu0.1] (1.7.0-3ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst ruby3.0 [3.0.2-7ubuntu2.10] (3.0.2-7ubuntu2.14 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst snapd [2.67.1+22.04] (2.78+ubuntu22.04 Ubuntu:22.04/jammy-updates [amd64])
+Inst systemd-hwe-hwdb (249.11.6 Ubuntu:22.04/jammy-updates [all])
+Inst thunderbird [1:128.12.0+build1-0ubuntu0.22.04.1~mt1] (1:140.17.0+build3-0ubuntu0.22.04.1~mt1 Firefox ESR and Thunderbird stable builds:22.04/jammy [amd64])
+Inst transmission-common [3.00-2ubuntu2.1] (3.00-2ubuntu2.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all]) [transmission-gtk:amd64 ]
+Inst transmission-gtk [3.00-2ubuntu2.1] (3.00-2ubuntu2.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst usbmuxd [1.1.1-2build2] (1.1.1-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst wpasupplicant [2:2.10-6ubuntu2.2] (2:2.10-6ubuntu2.4 Ubuntu:22.04/jammy-updates [amd64])
+Inst xfsprogs [5.13.0-1ubuntu2.1] (5.13.0-1ubuntu2.2 Ubuntu:22.04/jammy-updates [amd64])
+Inst libauthen-sasl-perl [2.1600-1.1] (2.1600-1.1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst libc-ares2 [1.18.1-1ubuntu0.22.04.3] (1.18.1-1ubuntu0.22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst libconfig-inifiles-perl [3.000003-1] (3.000003-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Inst sssd [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst python3-sss [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst sssd-proxy [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst sssd-krb5 [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst sssd-ad [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst sssd-ldap [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst sssd-ipa [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst sssd-krb5-common [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst sssd-ad-common [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst sssd-common [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libnss-sss [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libpam-sss [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libsss-certmap0 [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libsss-nss-idmap0 [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libsss-idmap0 [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64]) []
+Inst libipa-hbac0 [2.6.3-1ubuntu3.5] (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Inst p11-kit [0.24.0-6build1] (0.24.0-6ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libc6-dbg (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libc-devtools (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libc6-dev (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libc-dev-bin (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf linux-libc-dev (5.15.0-204.214 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libatomic1 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libubsan1 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libquadmath0 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libobjc4 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf liblsan0 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libitm1 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgomp1 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgfortran5 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcc1-0 (12.3.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf bzip2 (1.0.8-5ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf xserver-common (2:21.1.4-2ubuntu1.7~22.04.16 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf xserver-xorg-legacy (2:21.1.4-2ubuntu1.7~22.04.16 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf xserver-xorg-core (2:21.1.4-2ubuntu1.7~22.04.16 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf systemd-timesyncd (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libnss-systemd (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf systemd-sysv (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpam-systemd (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf systemd (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf bluez (5.64-0ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf udev (249.11-0ubuntu3.23 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libglib2.0-data (2.72.4-0ubuntu2.11 Ubuntu:22.04/jammy-updates [all])
+Conf libglib2.0-bin (2.72.4-0ubuntu2.11 Ubuntu:22.04/jammy-updates [amd64])
+Conf libglib2.0-0 (2.72.4-0ubuntu2.11 Ubuntu:22.04/jammy-updates [amd64])
+Conf kmod (29-1ubuntu1.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libkmod2 (29-1ubuntu1.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libexpat1-dev (2.4.7-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libexpat1 (2.4.7-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libx11-data (2:1.7.5-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libx11-6 (2:1.7.5-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libx11-xcb1 (2:1.7.5-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libncurses6 (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libncursesw6 (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libxml2 (2.9.13+dfsg-1ubuntu0.14 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libllvm15 (1:15.0.7-0ubuntu0.22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgl1-amber-dri (21.3.9-0ubuntu1~22.04.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgl1-mesa-dri (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libglx-mesa0 (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libegl-mesa0 (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libglapi-mesa (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgbm1 (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libbrotli1 (1.0.9-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpng16-16 (1.6.37-3ubuntu0.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libfreetype6 (2.11.1+dfsg-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libxfont2 (1:2.0.5-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libapparmor1 (3.0.4-2ubuntu2.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf p11-kit-modules (0.24.0-6ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf mount (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libperl5.34 (5.34.0-3ubuntu1.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf perl (5.34.0-3ubuntu1.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf perl-modules-5.34 (5.34.0-3ubuntu1.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf apt-utils (2.4.15ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gpg-wks-client (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf dirmngr (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gnupg-utils (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gpg-wks-server (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gpg-agent (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gpg (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gpgconf (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gnupg-l10n (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf gnupg (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf gpgsm (2.2.27-3ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsqlite3-0 (3.37.2-2ubuntu0.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ldap-utils (2.5.20+dfsg-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf libldap-2.5-0 (2.5.20+dfsg-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf python3.10-dev (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpython3.10-dev (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpython3.10 (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf python3.10 (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpython3.10-stdlib (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf python3.10-minimal (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpython3.10-minimal (3.10.12-1~22.04.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ntfs-3g (1:2021.8.22-3ubuntu1.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libntfs-3g89 (1:2021.8.22-3ubuntu1.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf rsync (3.2.7-0ubuntu0.22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf uuid-runtime (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libavahi-glib1 (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf avahi-utils (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf avahi-daemon (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libavahi-core7 (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libavahi-client3 (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libavahi-common3 (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libavahi-common-data (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf bind9-dnsutils (1:9.18.39-0ubuntu0.22.04.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libnghttp2-14 (1.43.0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf bind9-host (1:9.18.39-0ubuntu0.22.04.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf bind9-libs (1:9.18.39-0ubuntu0.22.04.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcupsimage2 (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cups-ipp-utils (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpoppler-cpp0v5 (22.02.0-2ubuntu0.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcairo-script-interpreter2 (1.16.0-5ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcairo-gobject2 (1.16.0-5ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcairo2 (1.16.0-5ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpoppler-glib8 (22.02.0-2ubuntu0.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf liblcms2-2 (2.12~rc1-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libnss3 (2:3.98-0ubuntu0.22.04.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libopenjp2-7 (2.4.0-6ubuntu0.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libtiff5 (4.3.0-6ubuntu0.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf poppler-utils (22.02.0-2ubuntu0.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpoppler118 (22.02.0-2ubuntu0.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcupsfilters1 (1.28.15-0ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libqpdf28 (10.6.3-1ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf cups-filters-core-drivers (1.28.15-0ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cups-core-drivers (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cups-common (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf cups-bsd (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cups-client (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ghostscript-x (9.55.0~dfsg1-0ubuntu5.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ghostscript (9.55.0~dfsg1-0ubuntu5.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgs9 (9.55.0~dfsg1-0ubuntu5.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgs9-common (9.55.0~dfsg1-0ubuntu5.15 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libidn12 (1.38-4ubuntu1.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libjbig2dec0 (0.19-3ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libfontembed1 (1.28.15-0ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cups-browsed (1.28.15-0ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cups-filters (1.28.15-0ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cups-ppdc (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cups-server-common (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf cups-daemon (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cups (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcups2 (2.4.1op1-1ubuntu4.21 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf python3-samba (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf samba-common-bin (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf smbclient (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf samba-common (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libarchive13 (3.6.0-1ubuntu1.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf samba-dsdb-modules (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsmbclient (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libwbclient0 (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf samba-libs (2:4.15.13+dfsg-0ubuntu1.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libatopology2 (1.2.6.1-1ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libasound2 (1.2.6.1-1ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libasound2-data (1.2.6.1-1ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf spice-vdagent (0.22.1-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ssh (1:8.9p1-3ubuntu0.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf python-apt-common (2.4.0ubuntu4.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf distro-info-data (2026.10.12-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf python3-apt (2.4.0ubuntu4.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ubuntu-drivers-common (1:0.9.6.2~0.22.04.11 Ubuntu:22.04/jammy-updates [amd64])
+Conf zfs-initramfs (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf zfsutils-linux (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libnvpair3linux (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libuutil3linux (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libzfs4linux (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libzpool5linux (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf zfs-zed (2.1.5-1ubuntu6~22.04.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf openssl (3.0.2-0ubuntu1.30 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ca-certificates (20260816ubuntu0.22.04.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf distro-info (1.1ubuntu0.3 Ubuntu:22.04/jammy-updates [amd64])
+Conf eject (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpam-cap (1:2.44-1ubuntu0.22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcap2-bin (1:2.44-1ubuntu0.22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf iproute2 (5.15.0-1ubuntu2.2 Ubuntu:22.04/jammy-updates [amd64])
+Conf iputils-ping (3:20211215-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf netplan.io (0.107.1-3ubuntu0.22.04.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf netplan-generator (0.107.1-3ubuntu0.22.04.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf python3-netplan (0.107.1-3ubuntu0.22.04.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf libnetplan0 (0.107.1-3ubuntu0.22.04.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf locales (2.35-0ubuntu3.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf rsyslog (8.2112.0-2ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf sudo (1.9.9-1ubuntu2.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf tzdata (2026e-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf ubuntu-advantage-tools (38ubuntu0~22.04 Ubuntu:22.04/jammy-updates [all])
+Conf ubuntu-pro-client (38ubuntu0~22.04 Ubuntu:22.04/jammy-updates [amd64])
+Conf xxd (2:8.2.3995-1ubuntu2.36 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf vim-tiny (2:8.2.3995-1ubuntu2.36 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf vim-common (2:8.2.3995-1ubuntu2.36 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf ubuntu-minimal (1.481.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf ubuntu-pro-client-l10n (38ubuntu0~22.04 Ubuntu:22.04/jammy-updates [amd64])
+Conf apparmor (3.0.4-2ubuntu2.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf bsdextrautils (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cpio (2.13+dfsg-7ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf iputils-tracepath (3:20211215-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf nftables (1.0.2-1ubuntu3.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf libnftables1 (1.0.2-1ubuntu3.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf libpcap0.8 (1.10.1-4ubuntu1.22.04.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf lshw (02.19.git.2021.06.19.996aaad9c7-2ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf nano (6.2-1ubuntu0.3 Ubuntu:22.04/jammy-updates [amd64])
+Conf powermgmt-base (1.36ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [all])
+Conf python3-distro-info (1.1ubuntu0.3 Ubuntu:22.04/jammy-updates [all])
+Conf python3-distupgrade (1:22.04.21 Ubuntu:22.04/jammy-updates [all])
+Conf wget (1.21.2-2ubuntu1.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf xz-utils (5.2.5-2ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ubuntu-standard (1.481.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf accountsservice (22.07.5-2ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libaccountsservice0 (22.07.5-2ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf pkexec (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf polkitd (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf policykit-1 (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gir1.2-polkit-1.0 (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpolkit-agent-1-0 (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpolkit-gobject-1-0 (0.105-33ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ambiant-mate-icon-themes (22.04.2-3 Ambiant-MATE Themes:22.04/jammy [all])
+Conf libgdk-pixbuf2.0-common (2.42.8+dfsg-1ubuntu0.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libgdk-pixbuf-2.0-0 (2.42.8+dfsg-1ubuntu0.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gtk2-engines (1:2.20.2-5build2 Ubuntu:22.04/jammy [amd64])
+Conf mate-themes (3.22.23-1 Ubuntu:22.04/jammy [all])
+Conf ambiant-mate-gtk-themes (22.04.2-3 Ambiant-MATE Themes:22.04/jammy [all])
+Conf avahi-autoipd (0.8-5ubuntu5.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libctf-nobfd0 (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libctf0 (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf binutils-x86-64-linux-gnu (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libbinutils (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf binutils (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf binutils-common (2.38-4ubuntu2.12 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf bluez-cups (5.64-0ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf bluez-obexd (5.64-0ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf bubblewrap (0.6.1-1ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcaca0 (0.99.beta19-2.2ubuntu4.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf caca-utils (0.99.beta19-2.2ubuntu4.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cifs-utils (2:6.14-1ubuntu0.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf coco-patcher (0.2.5.1 Coco-Patcher-Jammy:22.04/jammy [all])
+Conf g++-11 (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libstdc++-11-dev (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libasan6 (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gcc-11 (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgcc-11-dev (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libtsan0 (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf cpp-11 (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gcc-11-base (11.4.0-1ubuntu1~22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf dconf-service (0.40.0-3ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf dconf-gsettings-backend (0.40.0-3ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf dconf-cli (0.40.0-3ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf libdconf1 (0.40.0-3ubuntu0.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf dnsmasq-base (2.91-0ubuntu0.22.04.2 Ubuntu:22.04/jammy-updates [amd64])
+Conf dpkg-dev (1.21.1ubuntu2.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libdpkg-perl (1.21.1ubuntu2.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf evolution-data-server (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcamel-1.2-63 (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gir1.2-soup-2.4 (2.74.2-3ubuntu0.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsoup-gnome2.4-1 (2.74.2-3ubuntu0.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsoup2.4-common (2.74.2-3ubuntu0.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libsoup2.4-1 (2.74.2-3ubuntu0.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gir1.2-webkit2-4.0 (2.50.4-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gir1.2-javascriptcoregtk-4.0 (2.50.4-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libwebkit2gtk-4.0-37 (2.50.4-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libjavascriptcoregtk-4.0-18 (2.50.4-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgstreamer1.0-0 (1.20.3-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgstreamer-plugins-base1.0-0 (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gstreamer1.0-plugins-base (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gstreamer1.0-plugins-good (1.20.3-0ubuntu1.11 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgstreamer-plugins-good1.0-0 (1.20.3-0ubuntu1.11 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libvpx7 (1.11.0-2ubuntu2.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf xdg-dbus-proxy (0.1.3-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgstreamer-gl1.0-0 (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libxslt1.1 (1.1.34-4ubuntu0.22.04.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf evolution-data-server-common (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libedataserverui-1.2-3 (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libebook-contacts-1.2-3 (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libedata-book-1.2-26 (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libebook-1.2-20 (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libedata-cal-2.0-1 (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libecal-2.0-1 (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libebackend-1.2-10 (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libedataserver-1.2-26 (3.44.4-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf evolution-plugin-bogofilter (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libevolution (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf evolution-plugin-pstimport (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf evolution-plugins (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf evolution (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf evolution-common (3.44.4-0ubuntu2.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libfdisk1 (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf fdisk (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf firefox (160.0.1+build1-0ubuntu0.22.04.1~mt1 Firefox ESR and Thunderbird stable builds:22.04/jammy [amd64])
+Conf fonts-opensymbol (2:102.12+LibO7.3.7-0ubuntu0.22.04.13 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libssh-4 (0.9.6-2ubuntu0.22.04.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libcurl3-gnutls (7.81.0-1ubuntu1.30 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libftdi1-2 (1.5-5build3 Ubuntu:22.04/jammy [amd64])
+Conf libflashrom1 (1.2-5build1 Ubuntu:22.04/jammy [amd64])
+Conf libjcat1 (0.2.3-1~ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf libfwupd3 (2.0.20-1ubuntu2~22.04.2 Ubuntu:22.04/jammy-updates [amd64])
+Conf libxmlb2 (0.3.24-1~ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf fwupd (2.0.20-1ubuntu2~22.04.2 Ubuntu:22.04/jammy-updates [amd64])
+Conf gir1.2-gdkpixbuf-2.0 (2.42.8+dfsg-1ubuntu0.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gir1.2-gstreamer-1.0 (1.20.3-0ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gir1.2-gst-plugins-base-1.0 (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libbluetooth3 (5.64-0ubuntu1.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf network-manager (1.36.6-0ubuntu2.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf libnm0 (1.36.6-0ubuntu2.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf gir1.2-nm-1.0 (1.36.6-0ubuntu2.5 Ubuntu:22.04/jammy-updates [amd64])
+Conf libpackagekit-glib2-18 (1.2.5-2ubuntu3.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gir1.2-packagekitglib-1.0 (1.2.5-2ubuntu3.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libudisks2-0 (2.9.4-1ubuntu2.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gir1.2-udisks-2.0 (2.9.4-1ubuntu2.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf git-man (1:2.34.1-1ubuntu1.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf git (1:2.34.1-1ubuntu1.18 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf grub-customizer (5.2.8-0ubuntu1~ppa1j Launchpad PPA for Grub Customizer:22.04/jammy [amd64])
+Conf gstreamer1.0-alsa (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gstreamer1.0-gl (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gstreamer1.0-pulseaudio (1.20.3-0ubuntu1.11 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gstreamer1.0-x (1.20.1-1ubuntu0.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf udisks2 (2.9.4-1ubuntu2.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gvfs-backends (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gvfs-fuse (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gvfs (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gvfs-daemons (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gvfs-libs (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf gvfs-common (1.48.2-0ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libcurl4 (7.81.0-1ubuntu1.30 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libexif12 (0.6.24-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgphoto2-port12 (2.5.27-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgphoto2-6 (2.5.27-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libnfs13 (4.0.0-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf printer-driver-postscript-hp (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsnmp-base (5.9.1+dfsg-1ubuntu2.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libsnmp40 (5.9.1+dfsg-1ubuntu2.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsane-hpaio (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf hplip (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libhpmud0 (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf hplip-data (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf printer-driver-hpcups (3.21.12+dfsg0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf python3-pil (9.0.1-1ubuntu0.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libonig5 (6.9.7.1-2build1 Ubuntu:22.04/jammy [amd64])
+Conf libjq1 (1.6-2.1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf jq (1.6-2.1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf klibc-utils (2.0.10-4ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libklibc (2.0.10-4ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libabsl20210324 (0~20210324.2-2ubuntu0.3 Ubuntu:22.04/jammy-updates [amd64])
+Conf libcpanel-json-xs-perl (4.27-1ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libdistro-info-perl (1.1ubuntu0.3 Ubuntu:22.04/jammy-updates [all])
+Conf libdjvulibre-text (3.5.28-2ubuntu0.22.04.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libdjvulibre21 (3.5.28-2ubuntu0.22.04.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libevent-2.1-7 (2.1.12-stable-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libexiv2-27 (0.27.5-3ubuntu1.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libfile-find-rule-perl (0.34-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libgdk-pixbuf2.0-bin (2.42.8+dfsg-1ubuntu0.5 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgif7 (5.1.9-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libgphoto2-l10n (2.5.27-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libgraphite2-3 (1.3.14-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libhtml-parser-perl (3.76-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libhttp-date-perl (6.05-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libhttp-daemon-perl (6.13-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libinput-bin (1.20.0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libinput10 (1.20.0-1ubuntu0.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libkpathsea6 (2021.20210626.59705-1ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf liblcms2-utils (2.12~rc1-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libldap-common (2.5.20+dfsg-0ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [all])
+Conf libmalcontent-0-0 (0.10.4-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-updates [amd64])
+Conf libmspack0 (0.10.1-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpcre2-16-0 (10.39-3ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpcre2-32-0 (10.39-3ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpipewire-0.3-modules (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpipewire-0.3-0 (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libspa-0.2-modules (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf pipewire (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf pipewire-bin (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpipewire-0.3-common (0.3.48-1ubuntu3.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libprotobuf-lite23 (3.12.4-1ubuntu7.22.04.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libprotobuf23 (3.12.4-1ubuntu7.22.04.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf librabbitmq4 (0.10.0-1ubuntu2.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libraw20 (0.20.2-2ubuntu2.22.04.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libruby3.0 (3.0.2-7ubuntu2.14 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsodium23 (1.0.18-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libssh-gcrypt-4 (0.9.6-2ubuntu0.22.04.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libssh2-1 (1.10.0-3ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsynctex2 (2021.20210626.59705-1ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libvncclient1 (0.9.13+dfsg-3ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libwww-perl (6.61-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libxatracker2 (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libxml-parser-perl (2.46-3ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libxpm4 (1:3.5.12-1ubuntu0.22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libxtst6 (2:1.2.3-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libyaml-libyaml-perl (0.83+ds-1ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf yelp (42.1-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libyelp0 (42.1-1ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf lintian (2.114.0ubuntu1.9 Ubuntu:22.04/jammy-updates [all])
+Conf linux-firmware (20220329.git681281e4-0ubuntu3.42 Ubuntu:22.04/jammy-updates [all])
+Conf linux-modules-6.8.0-149-generic (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf linux-image-6.8.0-149-generic (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf wireless-regdb (2026.05.30-0ubuntu1~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf linux-modules-extra-6.8.0-149-generic (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf intel-microcode (3.20260210.0ubuntu0.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf linux-generic-hwe-22.04 (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf linux-image-generic-hwe-22.04 (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf linux-hwe-6.8-headers-6.8.0-149 (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf linux-headers-6.8.0-149-generic (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf linux-headers-generic-hwe-22.04 (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf linux-tools-common (5.15.0-204.214 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf linux-hwe-6.8-tools-6.8.0-149 (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf linux-tools-6.8.0-149-generic (6.8.0-149.149~22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf mailcap (3.70+nmu1ubuntu1.22.04.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf mesa-va-drivers (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf mesa-vdpau-drivers (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf mesa-vulkan-drivers (23.2.1-1ubuntu3.1~22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ncurses-term (6.3-2ubuntu0.3 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf network-manager-openvpn-gnome (1.8.18-1ubuntu0.2 Ubuntu:22.04/jammy-updates [amd64])
+Conf openvpn (2.5.11-0ubuntu0.22.04.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf network-manager-openvpn (1.8.18-1ubuntu0.2 Ubuntu:22.04/jammy-updates [amd64])
+Conf packagekit-tools (1.2.5-2ubuntu3.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf packagekit (1.2.5-2ubuntu3.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf python3-httplib2 (0.20.2-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf python3-problem-report (2.20.11-0ubuntu82.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf python3-apport (2.20.11-0ubuntu82.10 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf python3-cryptography (3.4.8-1ubuntu2.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf python3-jwt (2.3.0-1ubuntu0.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf python3-pip (22.0.2+dfsg-1ubuntu0.7 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf python3-urllib3 (1.26.5-1~exp1ubuntu0.8 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf rfkill (2.37.2-4ubuntu3.6 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf ruby-rubygems (3.3.5-2ubuntu1.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf ruby-webrick (1.7.0-3ubuntu0.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf ruby3.0 (3.0.2-7ubuntu2.14 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf snapd (2.78+ubuntu22.04 Ubuntu:22.04/jammy-updates [amd64])
+Conf systemd-hwe-hwdb (249.11.6 Ubuntu:22.04/jammy-updates [all])
+Conf thunderbird (1:140.17.0+build3-0ubuntu0.22.04.1~mt1 Firefox ESR and Thunderbird stable builds:22.04/jammy [amd64])
+Conf transmission-common (3.00-2ubuntu2.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf transmission-gtk (3.00-2ubuntu2.2 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf usbmuxd (1.1.1-2ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf wpasupplicant (2:2.10-6ubuntu2.4 Ubuntu:22.04/jammy-updates [amd64])
+Conf xfsprogs (5.13.0-1ubuntu2.2 Ubuntu:22.04/jammy-updates [amd64])
+Conf libauthen-sasl-perl (2.1600-1.1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf libc-ares2 (1.18.1-1ubuntu0.22.04.4 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libconfig-inifiles-perl (3.000003-1ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [all])
+Conf sssd (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf python3-sss (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf sssd-proxy (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf sssd-krb5 (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf sssd-ad (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf sssd-ldap (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf sssd-ipa (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf sssd-krb5-common (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf sssd-ad-common (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf sssd-common (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libnss-sss (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libpam-sss (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsss-certmap0 (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsss-nss-idmap0 (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libsss-idmap0 (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf libipa-hbac0 (2.6.3-1ubuntu3.9 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+Conf p11-kit (0.24.0-6ubuntu0.1 Ubuntu:22.04/jammy-security, Ubuntu:22.04/jammy-updates [amd64])
+
+Boot Experince still not explored because in y Vqemu i not yet got the sound it was not yet setuped !  
