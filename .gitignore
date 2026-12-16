@@ -2,3 +2,23 @@
 Accessible-Coconut-22.04.04-amd64.iso
 ac-lab.qcow2
 ac-vars.fd
+
+# GRUB Accessibility - generated development artifacts
+GRUB_accesability/development/build-*/
+GRUB_accesability/development/output/
+GRUB_accesability/development/logs/
+
+# Temporary autotools files
+**/autom4te.cache/
+*~
+
+# Local IDE configuration
+.idea/
+
+# Local GRUB source copies
+GRUB_accesability/development/source/
+GRUB_accesability/baseline/ubuntu-2.06-2ubuntu7.2/
+GRUB_accesability/baseline/old/grub2-2.06/
+
+# Duplicate GRUB 2.06 archive
+GRUB_accesability/baseline/grub2_2.06.orig.tar.xz

@@ -1,0 +1,7 @@
+[submodule "GRUB_accesability/grub-ubuntu"]
+    path = GRUB_accesability/grub-ubuntu
+    url = https://git.launchpad.net/~ubuntu-core-dev/grub/+git/ubuntu
+
+[submodule "GRUB_accesability/grub-upstream"]
+    path = GRUB_accesability/grub-upstream
+    url = https://gitlab.freedesktop.org/gnu-grub/grub.git
