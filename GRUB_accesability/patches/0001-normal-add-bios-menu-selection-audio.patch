@@ -1,0 +1,113 @@
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 2cfea95..725886b 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1953,6 +1953,7 @@ module = {
+   common = normal/color.c;
+   common = normal/completion.c;
+   common = normal/menu.c;
++  common = normal/menu_accessibility.c;
+   common = normal/menu_entry.c;
+   common = normal/menu_text.c;
+   common = normal/misc.c;
+diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
+index 0440340..fece545 100644
+--- a/grub-core/normal/menu.c
++++ b/grub-core/normal/menu.c
+@@ -371,6 +371,9 @@ static void
+ menu_set_chosen_entry (int entry)
+ {
+   struct grub_menu_viewer *cur;
++
++  grub_menu_accessibility_selection_changed (entry);
++
+   for (cur = viewers; cur; cur = cur->next)
+     cur->set_chosen_entry (entry, cur->data);
+ }
+@@ -387,6 +390,9 @@ static void
+ menu_fini (void)
+ {
+   struct grub_menu_viewer *cur, *next;
++
++  grub_menu_accessibility_fini ();
++
+   for (cur = viewers; cur; cur = next)
+     {
+       next = cur->next;
+@@ -686,6 +692,8 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
+  refresh:
+   menu_init (current_entry, menu, nested);
+ 
++  grub_menu_accessibility_init (current_entry);
++
+   /* Initialize the time.  */
+   saved_time = grub_get_time_ms ();
+ 
+diff --git a/grub-core/normal/menu_accessibility.c b/grub-core/normal/menu_accessibility.c
+new file mode 100644
+index 0000000..34cef51
+--- /dev/null
++++ b/grub-core/normal/menu_accessibility.c
+@@ -0,0 +1,42 @@
++#include <grub/normal.h>
++#include <grub/time.h>
++
++#ifdef GRUB_MACHINE_PCBIOS
++#include <grub/speaker.h>
++#endif
++
++static int previous_entry = -1;
++static int accessibility_active = 0;
++
++void
++grub_menu_accessibility_init (int entry)
++{
++  previous_entry = entry;
++  accessibility_active = 1;
++}
++
++void
++grub_menu_accessibility_selection_changed (int entry)
++{
++  if (!accessibility_active || entry == previous_entry)
++    return;
++
++  previous_entry = entry;
++
++#ifdef GRUB_MACHINE_PCBIOS
++  grub_speaker_beep_on (880);
++  grub_millisleep (60);
++  grub_speaker_beep_off ();
++#endif
++}
++
++void
++grub_menu_accessibility_fini (void)
++{
++#ifdef GRUB_MACHINE_PCBIOS
++  grub_speaker_beep_off ();
++#endif
++
++  accessibility_active = 0;
++  previous_entry = -1;
++}
+diff --git a/include/grub/normal.h b/include/grub/normal.h
+index 218cbab..6bd9a37 100644
+--- a/include/grub/normal.h
++++ b/include/grub/normal.h
+@@ -174,4 +174,15 @@ enum grub_human_size_type
+ const char *
+ grub_get_human_size (grub_uint64_t size, enum grub_human_size_type type);
+ 
++/* GRUB Accessibility Menu.  */
++
++void
++grub_menu_accessibility_init (int entry);
++
++void
++grub_menu_accessibility_selection_changed (int entry);
++
++void
++grub_menu_accessibility_fini (void);
++
+ #endif /* ! GRUB_NORMAL_HEADER */
